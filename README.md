@@ -13,3 +13,9 @@ Tone.jsを使ったシンセジェネレーター
 ## 詳細（ブログ）
 
 ※参考：[【Tone.js & Next.js】Tone.jsでシンセジェネレーターを作った](https://www.i-ryo.com/entry/2023/12/31/170449)
+
+## ドキュメント
+
+- 進め方とチェックリスト: [docs/plan.md](docs/plan.md)
+- プリセットの目標値: [docs/presets.md](docs/presets.md)
+- 目次: [docs/index.md](docs/index.md)
