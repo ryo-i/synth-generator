@@ -16,6 +16,6 @@ Tone.jsを使ったシンセジェネレーター
 
 ## ドキュメント
 
-- 進め方とチェックリスト: [docs/plan.md](docs/plan.md)
+- 進め方とチェックリスト、プリセット後の操作、将来向け: [docs/plan.md](docs/plan.md)
 - プリセットの目標値、修正例、対象外: [docs/presets.md](docs/presets.md)
 - 目次: [docs/index.md](docs/index.md)
