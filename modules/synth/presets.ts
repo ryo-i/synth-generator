@@ -1,8 +1,13 @@
 import { initSettings, mergeSettings, SynthSettings } from './settings';
 
+// 一覧に並べる種類の順番
+export const presetCategories = ['Basic', 'Bass', 'Lead', 'Pad', 'Keys', 'Drums'] as const;
+export type PresetCategory = typeof presetCategories[number];
+
 export type SynthPreset = {
   id: string;
   name: string;
+  category: PresetCategory;
   settings: SynthSettings;
 };
 
@@ -10,12 +15,13 @@ export type SynthPreset = {
 function createPreset(
   id: string,
   name: string,
+  category: PresetCategory,
   overrides: Partial<SynthSettings> = {},
 ): SynthPreset {
-  return { id, name, settings: mergeSettings(initSettings, overrides) };
+  return { id, name, category, settings: mergeSettings(initSettings, overrides) };
 }
 
-export const initPreset = createPreset('init', 'Init');
+export const initPreset = createPreset('init', 'Init', 'Basic');
 
 const synthBass: Partial<SynthSettings> = {
   waveType1: 'sawtooth',
@@ -38,8 +44,8 @@ const synthBass: Partial<SynthSettings> = {
 
 export const presets: SynthPreset[] = [
   initPreset,
-  createPreset('synth-bass', 'Synth Bass', synthBass),
-  createPreset('acid-bass', 'Acid Bass', {
+  createPreset('synth-bass', 'Synth Bass', 'Bass', synthBass),
+  createPreset('acid-bass', 'Acid Bass', 'Bass', {
     ...synthBass,
     // Q を上げた分だけ音が大きくなるので下げる
     mixer1: 0.3,
