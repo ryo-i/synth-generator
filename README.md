@@ -2,6 +2,17 @@
 
 Tone.jsを使ったシンセジェネレーター
 
+ブラウザで鍵盤を鳴らしながら、パラメーターを変えて音作りができます。
+
+## できること
+
+- VCO（3OSC + Noise）、MIXER、VCF、VCA、3EG、3LFO、EFFECTOR（Distortion、Chorus、Delay、Reverb）を組み合わせて音を作る
+- Bass、Lead、Pad、Keys、Drums のプリセット13種類を選び、そこから微調整する
+- 各枠の「Tone.js Code」で、いまの設定値を Tone.js のコードとして確認する
+- バーの数値を直接入力する
+
+プリセットは `modules/synth/presets.ts`、初期値は `modules/synth/settings.ts`、コード表示は `modules/synth/toneCode.ts`、音の接続は `components/Inner.tsx` にあります。
+
 ## 作ったもの
 
 ※参考：[プレビュー](https://synth-generator.vercel.app/)
@@ -9,6 +20,7 @@ Tone.jsを使ったシンセジェネレーター
 ## 進捗（コミット）
 
 - ブログのURLを追加 [#7](https://github.com/ryo-i/synth-generator/issues/7)
+- プリセット、Tone.jsのコード表示、数値入力を追加
 
 ## 詳細（ブログ）
 

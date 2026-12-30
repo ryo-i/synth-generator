@@ -29,13 +29,38 @@ const flashing = keyframes`
 const ScalePlayer = styled.div`
   color: #fff;
   position: relative;
-  #key {
-    max-width: 700px;
-    margin: 0 auto 4px;
-    overflow-x: scroll;
+  #key_sticky {
     position: sticky;
     top: 0;
     z-index: 100;
+    padding-bottom: 4px;
+    /* iOS 26 以降の Safari は、上端に固定した要素が画面幅の 90% 以上で背景色を持つと、
+       時計の帯をその色で塗る。main の左右の余白まで広げる */
+    @media (max-width: 600px), (pointer: coarse) {
+      --key-gutter: 50px;
+      margin: 0 calc(var(--key-gutter) * -1);
+      padding-left: var(--key-gutter);
+      padding-right: var(--key-gutter);
+      background-color: #333;
+      /* 色が2つあると Safari が背景色を使わないので、そろえる */
+      #key .key_inner {
+        background: #333;
+      }
+      .startButton {
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - var(--key-gutter) * 2);
+        max-width: 700px;
+      }
+    }
+    @media (max-width: 600px) {
+      --key-gutter: 30px;
+    }
+  }
+  #key {
+    max-width: 700px;
+    margin: 0 auto;
+    overflow-x: scroll;
     -moz-user-select: none;
     -webkit-user-select: none;
     -ms-user-select: none;
@@ -145,9 +170,12 @@ const ScalePlayer = styled.div`
   .startButton {
     position: absolute;
     z-index: 300;
-    top: -150px;
+    top: 0;
     left: 0;
+    right: 0;
+    margin: 0 auto;
     width: 100%;
+    max-width: 700px;
     height: 146px;
     background: rgba(0,0,0,0.7);
     display: grid;
@@ -1074,18 +1102,23 @@ function Inner() {
   return (
     <>
       <ScalePlayer>
-        <div id="key">
-          <div className="key_inner" ref={keyElement}>
-            {keyButtons.map((val: keyButtons) =>
-              <button
-                key={val.value}
-                value={val.value}
-                className={val.className}
-                onPointerDown={keyAttack}
-              >
-                {val.keyName}
-              </button>
-            )}
+        <div id="key_sticky">
+          <div id="key">
+            <div className="key_inner" ref={keyElement}>
+              {keyButtons.map((val: keyButtons) =>
+                <button
+                  key={val.value}
+                  value={val.value}
+                  className={val.className}
+                  onPointerDown={keyAttack}
+                >
+                  {val.keyName}
+                </button>
+              )}
+            </div>
+          </div>
+          <div className={(isStart === 'true') ? 'startButton startButton--hide' : 'startButton'}>
+            <button type="button" name="start" value={isStart} onClick={changeStart}>Start</button>
           </div>
         </div>
         <div id="synth">
@@ -1098,9 +1131,6 @@ function Inner() {
                   <Tab>VCA</Tab>
                   <Tab>EFX</Tab>
               </TabList>
-              <div className={(isStart === 'true') ? 'startButton startButton--hide' : 'startButton'}>
-                <button type="button" name="start" value={isStart} onClick={changeStart}>Start</button>
-              </div>
             </nav>
             <div id="synth_pannels">
               <PresetSelector
