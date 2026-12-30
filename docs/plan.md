@@ -94,11 +94,13 @@
 
 #### コミット 5-2: 鍵盤と音程の不具合を直す
 
-- [ ] **`keyAttack` の先頭に `lfoOsc3.stop()` を足す。** VCO-3 の LFO だけ周期が頭に戻らず、AudioContext が止まっていると `Start time must be strictly greater than previous start time` になる。
-- [ ] **`keyRelease` に `egOsc3.triggerRelease()` を足す。** VCO-3 だけ、鍵盤を離しても EG-1 の音程が戻らない。
-- [ ] **Octave や Coarse で鍵盤の範囲（A0〜C8）を外れても鳴るようにする。** いまは範囲外の音程が無音になる。たとえば Octave `-2` で C2 を押すと鳴らない。
-- [ ] **鍵盤の外で指やボタンを離したときや、タッチが中断されたときも音を止める。** いまは `onPointerUp` だけなので、音が鳴り続けることがある。
-- [ ] **Start を押したときに `Tone.start()` を呼ぶ。** 最初の鍵盤を押す前に AudioContext を動かしておく。
+VCO-3 に抜けていた停止処理を足しました。音程は鍵盤の一覧から探す形を、半音の数でずらす計算に変えました。離したときの処理は `window` で受けるようにし、Start で `Tone.start()` を呼ぶようにしました。
+
+- [x] **`keyAttack` の先頭に `lfoOsc3.stop()` を足す。** VCO-3 の LFO だけ周期が頭に戻らず、AudioContext が止まっていると `Start time must be strictly greater than previous start time` になる。
+- [x] **`keyRelease` に `egOsc3.triggerRelease()` を足す。** VCO-3 だけ、鍵盤を離しても EG-1 の音程が戻らない。
+- [x] **Octave や Coarse で鍵盤の範囲（A0〜C8）を外れても鳴るようにする。** もとは範囲外の音程が無音になっていた。たとえば Octave `-2` で C2 を押すと鳴らなかった。
+- [x] **鍵盤の外で指やボタンを離したときや、タッチが中断されたときも音を止める。** もとは `onPointerUp` だけだったので、音が鳴り続けることがあった。
+- [x] **Start を押したときに `Tone.start()` を呼ぶ。** 最初の鍵盤を押す前に AudioContext を動かしておく。
 
 #### コミット 5-3: LFO の効き方を直す
 

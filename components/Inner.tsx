@@ -542,39 +542,18 @@ function Inner() {
   },[]);
 
 
-  // 音階が何番目にあるかを取得
-  const getCurrentNumber = (keyValue) => {
-    let currentNumber = 0;
-    for (let i = 0; i < keyButtons.length; i++) {
-      if (keyButtons[i].value == keyValue) {
-        currentNumber = i;
-      }
-    }
-    return currentNumber;
-  };
+  // 鍵盤を離したときの監視を外す関数
+  const stopWatchingRelease = useRef<() => void>(null);
+
+  useEffect(() => () => {
+    if (stopWatchingRelease.current) stopWatchingRelease.current();
+  }, []);
 
 
-  // オクターブ変更後の音程を取得
-  const getOctaveKey = (keyValue, octave) => {
-    let currentNumber = getCurrentNumber(keyValue);
-    let changeOctaveNumber = currentNumber + (octave * 12);
-    const changeOctaveKey = keyButtons[changeOctaveNumber] ? keyButtons[changeOctaveNumber].value : '';
-    return changeOctaveKey;
-  }
-
-
-  // 音階変更後の音程を取得
-  const getCoarseKey = (keyValue, coarse) => {
-    let currentNumber = getCurrentNumber(keyValue);
-    let changeCoarseNumber = currentNumber + coarse;
-    const changeCoarseKey = keyButtons[changeCoarseNumber] ? keyButtons[changeCoarseNumber].value : '';
-    return changeCoarseKey;
-  }
-
-
-  // 半音階以下のチューニング
-  const getFineValue = (keyValue, fine) => {
-    const frequencyValue = Tone.Frequency(keyValue).toFrequency();
+  // Octave、Coarse、Fine を反映した周波数を取得
+  // 鍵盤の範囲（A0〜C8）を外れても計算できるように、半音の数でずらす
+  const getFineValue = (keyValue, octave, coarse, fine) => {
+    const frequencyValue = Tone.Frequency(keyValue).transpose(octave * 12 + coarse).toFrequency();
     const ratio = 0.0595 * (fine / 10);
     const getFrequencyValue = frequencyValue + (frequencyValue * ratio);
     return getFrequencyValue;
@@ -593,25 +572,18 @@ function Inner() {
     noiseOsc.stop();
     lfoOsc1.stop();
     lfoOsc2.stop();
+    lfoOsc3.stop();
     lfo2.stop();
     lfo3.stop();
 
     const eventTarget: HTMLButtonElement = e.target as HTMLButtonElement;
     const keyValue: string = eventTarget.value;
+    watchRelease(e.pointerId);
 
     // VCO
-    const changeOctaveKey1 = getOctaveKey(keyValue, octave1);
-    const changeCoarseKey1 = getCoarseKey(changeOctaveKey1, coarse1);
-    const changeFineValue1 = getFineValue(changeCoarseKey1, fine1);
-    const changeOctaveKey2 = getOctaveKey(keyValue, octave2);
-    const changeCoarseKey2 = getCoarseKey(changeOctaveKey2, coarse2);
-    const changeFineValue2 = getFineValue(changeCoarseKey2, fine2);
-    const changeOctaveKey3 = getOctaveKey(keyValue, octave3);
-    const changeCoarseKey3 = getCoarseKey(changeOctaveKey3, coarse3);
-    const changeFineValue3 = getFineValue(changeCoarseKey3, fine3);
-    const isValue1 = changeOctaveKey1 && changeCoarseKey1;
-    const isValue2 = changeOctaveKey2 && changeCoarseKey2;
-    const isValue3 = changeOctaveKey3 && changeCoarseKey3;
+    const changeFineValue1 = getFineValue(keyValue, octave1, coarse1, fine1);
+    const changeFineValue2 = getFineValue(keyValue, octave2, coarse2, fine2);
+    const changeFineValue3 = getFineValue(keyValue, octave3, coarse3, fine3);
     const isPulse1 = waveType1 === 'pulse';
     const isPulse2 = waveType2 === 'pulse';
     const isPulse3 = waveType3 === 'pulse';
@@ -693,31 +665,31 @@ function Inner() {
     gainNoise.connect(gainMaster);
     gainMaster.connect(filter);
 
-    if (isValue1 && isPulse1) {
+    if (isPulse1) {
       pulseOsc1.width.value = pulseWidth1;
       pulseOsc1.frequency.value = changeFineValue1;
       pulseOsc1.start();
-    } else if (isValue1) {
+    } else {
       osc1.type = waveType1;
       osc1.frequency.value = changeFineValue1;
       osc1.start();
     }
 
-    if (isValue2 && isPulse2) {
+    if (isPulse2) {
       pulseOsc2.width.value = pulseWidth2;
       pulseOsc2.frequency.value = changeFineValue2;
       pulseOsc2.start();
-    } else if (isValue2) {
+    } else {
       osc2.type = waveType2;
       osc2.frequency.value = changeFineValue2;
       osc2.start();
     }
 
-    if (isValue3 && isPulse3) {
+    if (isPulse3) {
       pulseOsc3.width.value = pulseWidth3;
       pulseOsc3.frequency.value = changeFineValue3;
       pulseOsc3.start();
-    } else if (isValue3) {
+    } else {
       osc3.type = waveType3;
       osc3.frequency.value = changeFineValue3;
       osc3.start();
@@ -797,12 +769,32 @@ function Inner() {
   };
 
 
-  // 鍵盤を押したら音を止める
+  // 鍵盤を離したら音を止める
   const keyRelease = () => {
     egOsc1.triggerRelease();
     egOsc2.triggerRelease();
+    egOsc3.triggerRelease();
     eg2.triggerRelease();
     eg3.triggerRelease();
+  };
+
+
+  // 鍵盤の外で離したときや、タッチが中断されたときも止める
+  const watchRelease = (pointerId: number) => {
+    if (stopWatchingRelease.current) stopWatchingRelease.current();
+    const handleRelease = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) return;
+      stopWatching();
+      keyRelease();
+    };
+    const stopWatching = () => {
+      window.removeEventListener('pointerup', handleRelease);
+      window.removeEventListener('pointercancel', handleRelease);
+      stopWatchingRelease.current = null;
+    };
+    window.addEventListener('pointerup', handleRelease);
+    window.addEventListener('pointercancel', handleRelease);
+    stopWatchingRelease.current = stopWatching;
   };
 
 
@@ -817,6 +809,7 @@ function Inner() {
         setIsStart('false');
         break;
       case 'false':
+        Tone.start();
         setIsStart('true');
         break;
     }
@@ -1113,7 +1106,6 @@ function Inner() {
                 value={val.value}
                 className={val.className}
                 onPointerDown={keyAttack}
-                onPointerUp={keyRelease}
               >
                 {val.keyName}
               </button>
