@@ -554,6 +554,9 @@ function Inner() {
   // 最後に鳴らした音。離鍵後の減衰中や残響にも変更を届けるので、次に押すまで持っておく
   const liveNote = useRef<LiveNote>(null);
 
+  // lfo3 を amplifier.gain につないだかどうか。つなぐと gain の値が 0 に戻るので、最初の1回だけつなぐ
+  const lfo3Connected = useRef(false);
+
   useEffect(() => () => {
     if (stopWatchingRelease.current) stopWatchingRelease.current();
     if (liveNote.current) liveNote.current.dispose();
@@ -568,18 +571,20 @@ function Inner() {
   // 鍵盤を押したら音を鳴らす
   // 代入を変えたら modules/synth/toneCode.ts と modules/synth/liveUpdate.ts も合わせる
   const keyAttack = (e) => {
-    osc1.stop();
-    pulseOsc1.stop();
-    osc2.stop();
-    pulseOsc2.stop();
-    osc3.stop();
-    pulseOsc3.stop();
-    noiseOsc.stop();
-    lfoOsc1.stop();
-    lfoOsc2.stop();
-    lfoOsc3.stop();
-    lfo2.stop();
-    lfo3.stop();
+    // stop、start、triggerAttack は同じ時刻で行い、止めてから鳴らすまでのすき間をなくす
+    const now = Tone.now();
+    osc1.stop(now);
+    pulseOsc1.stop(now);
+    osc2.stop(now);
+    pulseOsc2.stop(now);
+    osc3.stop(now);
+    pulseOsc3.stop(now);
+    noiseOsc.stop(now);
+    lfoOsc1.stop(now);
+    lfoOsc2.stop(now);
+    lfoOsc3.stop(now);
+    lfo2.stop(now);
+    lfo3.stop(now);
 
     const eventTarget: HTMLButtonElement = e.target as HTMLButtonElement;
     const keyValue: string = eventTarget.value;
@@ -640,9 +645,9 @@ function Inner() {
     egOsc2.connect(pulseOsc2.frequency);
     egOsc3.connect(osc3.frequency);
     egOsc3.connect(pulseOsc3.frequency);
-    egOsc1.triggerAttack();
-    egOsc2.triggerAttack();
-    egOsc3.triggerAttack();
+    egOsc1.triggerAttack(now);
+    egOsc2.triggerAttack(now);
+    egOsc3.triggerAttack(now);
 
     lfoOsc1.type = waveTypeLfo1;
     lfoOsc2.type = waveTypeLfo1;
@@ -668,9 +673,9 @@ function Inner() {
     lfoOsc2.connect(pulseOsc2.detune);
     lfoOsc3.connect(osc3.detune);
     lfoOsc3.connect(pulseOsc3.detune);
-    lfoOsc1.start();
-    lfoOsc2.start();
-    lfoOsc3.start();
+    lfoOsc1.start(now);
+    lfoOsc2.start(now);
+    lfoOsc3.start(now);
 
     gain1.gain.value = mixer1;
     gain2.gain.value = mixer2;
@@ -692,35 +697,35 @@ function Inner() {
     if (isPulse1) {
       pulseOsc1.width.value = pulseWidth1;
       pulseOsc1.frequency.value = changeFineValue1;
-      pulseOsc1.start();
+      pulseOsc1.start(now);
     } else {
       osc1.type = waveType1;
       osc1.frequency.value = changeFineValue1;
-      osc1.start();
+      osc1.start(now);
     }
 
     if (isPulse2) {
       pulseOsc2.width.value = pulseWidth2;
       pulseOsc2.frequency.value = changeFineValue2;
-      pulseOsc2.start();
+      pulseOsc2.start(now);
     } else {
       osc2.type = waveType2;
       osc2.frequency.value = changeFineValue2;
-      osc2.start();
+      osc2.start(now);
     }
 
     if (isPulse3) {
       pulseOsc3.width.value = pulseWidth3;
       pulseOsc3.frequency.value = changeFineValue3;
-      pulseOsc3.start();
+      pulseOsc3.start(now);
     } else {
       osc3.type = waveType3;
       osc3.frequency.value = changeFineValue3;
-      osc3.start();
+      osc3.start(now);
     }
 
     noiseOsc.type = waveTypeNoise;
-    noiseOsc.start();
+    noiseOsc.start(now);
 
     // VCF
     filter.type = filterType;
@@ -734,7 +739,7 @@ function Inner() {
     eg2.release = release2;
     eg2.baseFrequency = cutOff;
     eg2.octaves = amountEg2 * 5;
-    eg2.triggerAttack();
+    eg2.triggerAttack(now);
     eg2.connect(filter.frequency);
 
     lfo2.type = waveTypeLfo2;
@@ -745,7 +750,7 @@ function Inner() {
     lfo2.max = maxLfo2 * amountLfo2 * 300;
 
     lfo2.connect(filter.detune);
-    lfo2.start();
+    lfo2.start(now);
     filter.connect(eg3);
 
     // VCA
@@ -753,7 +758,7 @@ function Inner() {
     eg3.decay = decay3;
     eg3.sustain = sustain3;
     eg3.release = release3;
-    eg3.triggerAttack();
+    eg3.triggerAttack(now);
     eg3.connect(amplifier);
 
     lfo3.type = waveTypeLfo3;
@@ -763,8 +768,11 @@ function Inner() {
     const depthLfo3 = Math.min(Math.max(maxLfo3 - minLfo3, 0), 1) * amountLfo3;
     lfo3.min = -amountEg3 * depthLfo3;
     lfo3.max = 0;
-    lfo3.start();
-    lfo3.connect(amplifier.gain);
+    lfo3.start(now);
+    if (!lfo3Connected.current) {
+      lfo3.connect(amplifier.gain);
+      lfo3Connected.current = true;
+    }
 
     amplifier.gain.value = amountEg3;
     amplifier.connect(distortion);
