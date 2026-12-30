@@ -157,48 +157,54 @@ Q を上げると音が大きくなるので、VCO-1 Gain を下げています�
 - EG-3 の Sustain を下げ、Decay を短くすると、短いスタブになる。
 - LFO-1 の VCO-1 と VCO-2 の Amt を少し上げると、揺れのあるブラスになる。
 
-## パッド
+## パッド（Pad）
 
-ゆっくり立ち上がり、長く残る背景の音です。Attack と Release を長くするのが中心です。Cutoff はリードより低めにします。
+ゆっくり立ち上がり、長く残る背景の音です。Attack と Release を長くするのが中心です。Cutoff はリードより低めにし、EG-2 でゆっくり明るくしています。1オクターブ上の triangle を薄く重ねています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 / VCO-2 Wave | sawtooth または triangle |
-| VCO-2 Fine | ずらす |
-| VCO-2 Octave | +1（任意） |
-| Cutoff | 800〜2000 |
+| VCO-1 Wave / Gain | sawtooth / 0.4 |
+| VCO-2 Wave / Fine / Gain | sawtooth / +1.2 / 0.3 |
+| VCO-3 Wave / Octave / Gain | triangle / +1 / 0.15 |
+| Cutoff | 900 |
 | Q | 0.5 |
-| EG-3 Attack / Decay / Sustain / Release | 0.8〜2.0 / 1.0 / 0.8 / 1.5〜3.0 |
-| Chorus Wet | 0.3 |
-| Reverb Decay / Wet | 2〜4 / 0.25 |
+| EG-2 Attack / Decay / Sustain / Release | 1.5 / 1.5 / 0.6 / 2.0 |
+| EG-2 Amt | 0.2 |
+| EG-3 Attack / Decay / Sustain / Release | 1.2 / 1.0 / 0.8 / 2.0 |
+| Chorus Frequency / Delay Time / Depth / Wet | 0.6 / 5 / 0.5 / 0.3 |
+| Reverb Decay / Wet | 3 / 0.3 |
+
+Chorus の Frequency は、音程が揺れすぎないように Init より遅くしています。
 
 ### 変えるとこうなる
 
 - EG-3 の Attack を `0.3`〜`0.6`、Cutoff を `1800`〜`3500` にすると、ストリングスになる。
-- Wave を triangle だけにすると、柔らかいパッドになる。
-- LFO-2 で Cutoff をゆっくり揺らすと、動くパッドになる。
+- VCO-1 と VCO-2 の Wave を triangle にすると、柔らかいパッドになる。
+- LFO-2 の Frequency を `0.2`〜`0.5`、Amt を `0.5` 前後にすると、動くパッドになる。
 - EG-3 の Attack をさらに長くすると、フェードインする背景音になる。
 - Chorus と Reverb を下げると、乾いたパッドになる。
 - Cutoff を上げると明るいパッド、下げると暗いパッドになる。
 
-## ストリングス
+## ストリングス（Strings）
 
-パッドに近いですが、少し早く立ち上がり、鋸歯の倍音が残ります。パッドより Attack が短く、Cutoff が高い音です。
+パッドに近いですが、少し早く立ち上がり、鋸歯の倍音が残ります。パッドより Attack が短く、Cutoff が高い音です。3つの sawtooth を少しずつずらして重ね、合奏のような厚みを出しています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 / VCO-2 Wave | sawtooth |
-| VCO-2 Fine | ずらす |
-| Cutoff | 1800〜3500 |
-| EG-3 Attack / Sustain / Release | 0.3〜0.6 / 0.85 / 0.6〜1.2 |
-| Chorus | パッドより強め |
+| VCO-1 Wave / Gain | sawtooth / 0.3 |
+| VCO-2 Wave / Fine / Gain | sawtooth / +1 / 0.2 |
+| VCO-3 Wave / Fine / Gain | sawtooth / -1 / 0.2 |
+| Cutoff | 3000 |
+| EG-3 Attack / Decay / Sustain / Release | 0.35 / 0.5 / 0.85 / 0.8 |
+| Chorus Frequency / Delay Time / Depth / Wet | 0.8 / 5 / 0.5 / 0.5 |
+| Reverb Decay / Wet | 2 / 0.2 |
 
 ### 変えるとこうなる
 
 - EG-3 の Attack を `1.0` 以上、Cutoff を下げると、パッドに戻る。
 - Chorus を下げると、細いストリングスになる。
 - EG-3 の Attack を `0.15` 前後にすると、より速い弦になる。
-- LFO-1 をごく小さく足すと、揺れるストリングスになる。
+- LFO-1 の VCO-1〜VCO-3 の Amt をごく小さく上げると、揺れるストリングスになる。
 - Cutoff を下げると、暗い室内の弦になる。
 
 ## オルガン
