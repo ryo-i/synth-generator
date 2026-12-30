@@ -88,29 +88,33 @@ Q を上げると音が大きくなるので、VCO-1 Gain を下げています�
 - Cutoff をさらに下げると、こもった太い音になる。上げると、明るく鋭く鳴く音になる。
 - Distortion Wet を上げると、より攻撃的なアシッドになる。
 
-## シンセピアノ
+## シンセピアノ（Synth Piano）
 
-実物のピアノではなく、叩いた瞬間に明るく、すぐ細くなる電子ピアノ寄りの音です。EG-3 の Sustain を低くするのが要点です。
+実物のピアノではなく、「コン」と鳴ったあとに響きながら消えていくシンセらしいピアノの音です。EG-3 の Sustain を `0` にして、押していても減衰させます。triangle に sawtooth と2オクターブ上の triangle を薄く重ねて、倍音を足しています。フィルターが動く感じを出さないように、EG-2 は出だしの一瞬だけにしています。
+
+Tone.js の Decay は前半で大きく下がるので、聞こえる長さは設定した秒数より短くなります。ベルとプラックも同じです。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 Wave | triangle または pulse |
-| VCO-1 Gain | 0.5 |
+| VCO-1 Wave / Gain | triangle / 0.55 |
+| VCO-2 Wave / Fine / Gain | sawtooth / +0.5 / 0.18 |
+| VCO-3 Wave / Octave / Gain | triangle / +2 / 0.08 |
 | Filter | lowpass |
-| Cutoff | 1500〜3500 |
-| Q | 0.5〜1.5 |
-| EG-2 Decay / Sustain / Amt | 0.4〜0.8 / 0〜0.2 / 0.3〜0.5 |
-| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.8〜1.5 / 0.15〜0.35 / 0.3〜0.6 |
-| Chorus Wet | 0.15 |
-| Reverb Wet | 0.1 |
+| Cutoff | 1500 |
+| Q | 0.5 |
+| EG-2 Attack / Decay / Sustain / Release | 0.01 / 0.12 / 0 / 0.4 |
+| EG-2 Amt | 0.6 |
+| EG-3 Attack / Decay / Sustain / Release | 0.01 / 4 / 0 / 0.6 |
+| Chorus Frequency / Wet | 1 / 0.15 |
+| Reverb Decay / Wet | 2 / 0.25 |
 
 ### 変えるとこうなる
 
-- Wave を pulse、EG-3 の Decay を `0.4`〜`0.8`、Sustain を `0.1` 前後、Cutoff を少し上げると、より硬いエレクトリックピアノになる。
-- EG-3 の Decay を `0.2` 前後、Sustain を `0` にすると、クラビのように短く切れる。プラックに近づく。
-- Wave を sine 寄り、Chorus Wet を上げると、柔らかいローズ系の電子ピアノに近づく。このシンセでは FM のエレピそのものにはならない。
+- VCO-1 の Wave を pulse、Gain を `0.3` 前後、EG-3 の Decay を `2` 前後にし、Cutoff を少し上げると、より硬く明るいシンセピアノになる。
+- EG-3 の Decay を `0.5` 前後にすると、クラビのように短く切れる。プラックに近づく。
+- VCO-1 の Wave を sine にし、VCO-2 の Gain を下げて Chorus Wet を上げると、柔らかいローズ系のエレピに近づく。このシンセでは FM のエレピそのものにはならない。
 - EG-3 の Decay と Release を長くし、Reverb Wet を上げると、バラード向けの伸びるピアノになる。
-- Cutoff を下げると、こもった古い電子ピアノになる。
+- Cutoff を下げると、こもった柔らかい音になる。
 
 ## シンセリード（Synth Lead）
 
@@ -207,66 +211,74 @@ Chorus の Frequency は、音程が揺れすぎないように Init より遅�
 - LFO-1 の VCO-1〜VCO-3 の Amt をごく小さく上げると、揺れるストリングスになる。
 - Cutoff を下げると、暗い室内の弦になる。
 
-## オルガン
+## オルガン（Organ）
 
-押しているあいだ音量がほぼ一定です。ピアノとの差は、EG-3 の Sustain を 1 のままにすることです。
+押しているあいだ音量がほぼ一定です。ピアノとの差は、EG-3 の Sustain を 1 のままにすることです。ドローバーのように、高さの違う sine を3つ重ねています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 Wave | pulse（Pulse Width 0）または sine |
-| Cutoff | 4000 以上 |
-| EG-2 | ほぼ使わない |
+| VCO-1 Wave / Gain | sine / 0.35 |
+| VCO-2 Wave / Octave / Gain | sine / +1 / 0.2 |
+| VCO-3 Wave / Octave / Coarse / Gain | sine / +1 / +7 / 0.12 |
+| Cutoff | 6000 |
+| EG-2 Amt | 0 |
 | EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.01 / 1 / 0.05 |
-| Chorus Wet | 少し |
+| Chorus Frequency / Depth / Wet | 1.5 / 0.4 / 0.25 |
+| Reverb Wet | 0.1 |
 
 ### 変えるとこうなる
 
-- Wave を sine にすると、柔らかいドローバー寄りの音になる。
+- VCO-1 の Wave を pulse（Pulse Width 0）にすると、太いコンボオルガン寄りの音になる。
 - Pulse Width を上げると、細く鼻にかかった音になる。
-- VCO-2 を Octave `+1` の sine で重ねると、明るいオルガンになる。
-- LFO-3 で音量を揺らすと、トレモロ付きのオルガンになる。
+- VCO-2 と VCO-3 の Gain を上げると、明るいオルガンになる。
+- LFO-3 の Amt を `0.3` 前後にすると、トレモロ付きのオルガンになる。
 - EG-3 の Sustain を下げると、オルガンではなく減衰する鍵盤になる。
-- Noise をごく短く混ぜると、鍵盤を押した瞬間のクリックが付く。
 
-## ベル
+## ベル（Bell）
 
-叩いたあと長く減衰します。Sustain を 0 にすると、押していても減衰し続けます。ピアノより Decay が長い音です。
+叩いたあと長く減衰します。Sustain を 0 にすると、押していても減衰し続けます。ピアノより Decay が長い音です。VCO-3 を倍音の位置から少し外して、金属っぽさを足しています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 Wave / Gain | sine / 0.45 |
-| VCO-2 Wave / Coarse / Gain | sine / +7、または Octave +1 / 0.25 |
-| Cutoff | 5000 以上 |
-| EG-3 Attack / Decay / Sustain / Release | 0.01 / 1.5〜3.0 / 0 / 1.5〜3.0 |
-| Reverb Wet | 0.25 |
+| VCO-1 Wave / Gain | sine / 0.5 |
+| VCO-2 Wave / Octave / Coarse / Gain | sine / +1 / +7 / 0.18 |
+| VCO-3 Wave / Octave / Coarse / Fine / Gain | sine / +2 / +5 / +3 / 0.12 |
+| Cutoff | 8000 |
+| EG-3 Attack / Decay / Sustain / Release | 0.01 / 10 / 0 / 6 |
+| Reverb Decay / Wet | 2.5 / 0.25 |
 
 ### 変えるとこうなる
 
-- VCO-2 の Coarse を整数のオクターブから外すほど、金属っぽくなる。`+12` のように揃えると、澄んだ鐘に近づく。
-- EG-3 の Decay を `0.4` 前後まで短くすると、チェレスタやオルゴール寄りになる。
+- VCO-3 の Gain を上げると金属っぽくなる。VCO-2 と VCO-3 の Coarse と Fine を `0` にすると、澄んだ鐘に近づく。
+- EG-3 の Decay と Release を `1.5` 前後まで短くすると、チェレスタやオルゴール寄りになる。
 - Reverb Decay と Wet を上げると、教会の鐘のように残る。
 - Wave を triangle にすると、少し太いベルになる。
 - EG-3 の Sustain を上げると、ベルではなく伸びるサインリードになる。
 
-## プラック
+## プラック（Pluck）
 
-短く硬い音です。ピアノより Decay が短い、という位置です。
+弦をはじいたような、短く硬い音です。ピアノより Decay が短い、という位置です。sawtooth を2つ重ね、Delay と Reverb を少し足しています。フィルターが動く感じを抑えるために、EG-2 は控えめに、すばやく閉じます。短く押しただけでも余韻が残るように、Release も少し長めにしています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO Wave | sawtooth または pulse |
-| Cutoff | 1200〜2500 |
-| Q | 2〜4 |
-| EG-2 Decay / Sustain / Amt | 0.08〜0.15 / 0 / 0.5 |
-| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.12〜0.25 / 0 / 0.08 |
+| VCO-1 Wave / Gain | sawtooth / 0.45 |
+| VCO-2 Wave / Fine / Gain | sawtooth / +1 / 0.25 |
+| Cutoff | 1000 |
+| Q | 1 |
+| EG-2 Attack / Decay / Sustain / Release | 0.01 / 0.12 / 0 / 0.2 |
+| EG-2 Amt | 0.5 |
+| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.6 / 0 / 0.4 |
+| Delay Wet | 0.15 |
+| Reverb Wet | 0.2 |
 
 ### 変えるとこうなる
 
-- EG-3 の Decay をさらに短くすると、ミュートしたギターやクラビ寄りになる。
-- EG-3 の Decay を `0.8` 以上に伸ばすと、シンセピアノに近づく。
+- EG-3 の Decay と Release をさらに短くすると、ミュートしたギターやクラビ寄りになる。
+- EG-3 の Decay を `3` 以上に伸ばすと、シンセピアノに近づく。
 - Q を上げると、出だしがより鳴く。
 - Cutoff を下げると、こもったプラックになる。
-- Wave を pulse にすると、より空洞のあるプラックになる。
+- VCO-1 の Wave を triangle、EG-2 の Decay を `0.08` 前後、Amt を `0.4` 前後にすると、柔らかいソフトプラックになる。
+- Wave を pulse にすると、空洞のあるプラックになる。
 
 ## 808キック
 
