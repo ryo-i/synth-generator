@@ -6,6 +6,7 @@ import Data from '../data/data.json';
 import { cloneSettings, isSameSettings, SynthSettings } from '../modules/synth/settings';
 import { initPreset, presets, SynthPreset } from '../modules/synth/presets';
 import { ToneCodeSection } from '../modules/synth/toneCode';
+import { getFineValue, LiveNote, prepareLiveNote } from '../modules/synth/liveUpdate';
 import ToneCode from './ToneCode';
 import PresetSelector from './PresetSelector';
 import RangeControl, { RangeChangeEvent } from './RangeControl';
@@ -550,23 +551,22 @@ function Inner() {
   // 鍵盤を離したときの監視を外す関数
   const stopWatchingRelease = useRef<() => void>(null);
 
+  // 最後に鳴らした音。離鍵後の減衰中や残響にも変更を届けるので、次に押すまで持っておく
+  const liveNote = useRef<LiveNote>(null);
+
   useEffect(() => () => {
     if (stopWatchingRelease.current) stopWatchingRelease.current();
+    if (liveNote.current) liveNote.current.dispose();
   }, []);
 
-
-  // Octave、Coarse、Fine を反映した周波数を取得
-  // 鍵盤の範囲（A0〜C8）を外れても計算できるように、半音の数でずらす
-  const getFineValue = (keyValue, octave, coarse, fine) => {
-    const frequencyValue = Tone.Frequency(keyValue).transpose(octave * 12 + coarse).toFrequency();
-    const ratio = 0.0595 * (fine / 10);
-    const getFrequencyValue = frequencyValue + (frequencyValue * ratio);
-    return getFrequencyValue;
-  }
+  // 鳴っている音に設定の変更を渡す
+  useEffect(() => {
+    if (liveNote.current) liveNote.current.update(settings);
+  }, [settings]);
 
 
   // 鍵盤を押したら音を鳴らす
-  // 代入を変えたら modules/synth/toneCode.ts も合わせる
+  // 代入を変えたら modules/synth/toneCode.ts と modules/synth/liveUpdate.ts も合わせる
   const keyAttack = (e) => {
     osc1.stop();
     pulseOsc1.stop();
@@ -584,6 +584,27 @@ function Inner() {
     const eventTarget: HTMLButtonElement = e.target as HTMLButtonElement;
     const keyValue: string = eventTarget.value;
     watchRelease(e.pointerId);
+
+    if (liveNote.current) liveNote.current.dispose();
+    const startLiveNote = prepareLiveNote({
+      vcos: [
+        { osc: osc1, pulseOsc: pulseOsc1, gain: gain1, eg: egOsc1, lfo: lfoOsc1 },
+        { osc: osc2, pulseOsc: pulseOsc2, gain: gain2, eg: egOsc2, lfo: lfoOsc2 },
+        { osc: osc3, pulseOsc: pulseOsc3, gain: gain3, eg: egOsc3, lfo: lfoOsc3 },
+      ],
+      noiseOsc,
+      gainNoise,
+      filter,
+      amplifier,
+      eg2,
+      eg3,
+      lfo2,
+      lfo3,
+      distortion,
+      chorus,
+      delay,
+      reverb,
+    });
 
     // VCO
     const changeFineValue1 = getFineValue(keyValue, octave1, coarse1, fine1);
@@ -770,6 +791,8 @@ function Inner() {
     }
     reverb.wet.value = reverbWet;
     reverb.toDestination();
+
+    liveNote.current = startLiveNote(keyValue, settings);
   };
 
 
@@ -780,6 +803,7 @@ function Inner() {
     egOsc3.triggerRelease();
     eg2.triggerRelease();
     eg3.triggerRelease();
+    if (liveNote.current) liveNote.current.release();
   };
 
 
