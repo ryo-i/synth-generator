@@ -3,9 +3,11 @@ import styled, { keyframes } from 'styled-components';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import Data from '../data/data.json';
-import { initSettings, SynthSettings } from '../modules/synth/settings';
+import { cloneSettings, isSameSettings, SynthSettings } from '../modules/synth/settings';
+import { initPreset, presets, SynthPreset } from '../modules/synth/presets';
 import { ToneCodeSection } from '../modules/synth/toneCode';
 import ToneCode from './ToneCode';
+import PresetSelector from './PresetSelector';
 
 const { inner } = Data;
 import * as Tone from 'tone';
@@ -333,7 +335,8 @@ function Inner() {
   const [chorus, setChorus] = useState(null);
   const [delay, setDelay] = useState(null);
   const [reverb, setReverb] = useState(null);
-  const [settings, setSettings] = useState<SynthSettings>(initSettings);
+  const [preset, setPreset] = useState<SynthPreset>(initPreset);
+  const [settings, setSettings] = useState<SynthSettings>(() => cloneSettings(initPreset.settings));
   const {
     waveType1,
     waveType2,
@@ -416,6 +419,11 @@ function Inner() {
     setSettings((prev) => ({ ...prev, [key]: value }));
   };
 
+
+  const selectPreset = (next: SynthPreset) => {
+    setPreset(next);
+    setSettings(cloneSettings(next.settings));
+  };
 
   const toneCode = (section: ToneCodeSection) => <ToneCode section={section} settings={settings} />;
 
@@ -1124,6 +1132,12 @@ function Inner() {
               </div>
             </nav>
             <div id="synth_pannels">
+              <PresetSelector
+                presets={presets}
+                selectedId={preset.id}
+                isEdited={!isSameSettings(settings, preset.settings)}
+                onSelect={selectPreset}
+              />
               <TabPanel>
                 {inner.vcoName.map((vcoName, index) =>
                   <section id={vcoName} className="synth_section" key={index}>

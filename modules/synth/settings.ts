@@ -164,3 +164,7 @@ export function mergeSettings(
 ): SynthSettings {
   return { ...base, ...overrides };
 }
+
+export function isSameSettings(a: SynthSettings, b: SynthSettings): boolean {
+  return (Object.keys(a) as (keyof SynthSettings)[]).every((key) => a[key] === b[key]);
+}
