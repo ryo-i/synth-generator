@@ -69,21 +69,26 @@ function egLines(s: SynthSettings, i: Index): string[] {
 function lfoRangeLines(s: SynthSettings, i: Index): string[] {
   switch (i) {
     case 1:
-      return flat(
-        indexes.map((n) => [
-          `lfoOsc${n}.min = ${s.minLfo1} * ${s[`amountLfoOsc${n}`]} * -10; // Min * VCO-${n} Amt`,
-          `lfoOsc${n}.max = ${s.maxLfo1} * ${s[`amountLfoOsc${n}`]} * 10; // Max * VCO-${n} Amt`,
-        ]),
-      );
+      return [
+        '// 単位はセント（100 で半音）',
+        ...flat(
+          indexes.map((n) => [
+            `lfoOsc${n}.min = ${s.minLfo1} * ${s[`amountLfoOsc${n}`]} * -100; // Min * VCO-${n} Amt`,
+            `lfoOsc${n}.max = ${s.maxLfo1} * ${s[`amountLfoOsc${n}`]} * 100; // Max * VCO-${n} Amt`,
+          ]),
+        ),
+      ];
     case 2:
       return [
-        `lfo2.min = ${s.minLfo2} * ${s.cutOff} / 10; // Min * cut off`,
-        `lfo2.max = ${s.maxLfo2} * ${s.cutOff} / 10; // Max * cut off`,
+        '// 単位はセント（1200 で 1 オクターブ）',
+        `lfo2.min = ${s.minLfo2} * ${s.amountLfo2} * -300; // Min * Amt`,
+        `lfo2.max = ${s.maxLfo2} * ${s.amountLfo2} * 300; // Max * Amt`,
       ];
     case 3:
       return [
-        `lfo3.min = ${s.minLfo3} * ${s.amountEg3}; // Min * EG-3 Amt`,
-        `lfo3.max = ${s.maxLfo3} * ${s.amountEg3}; // Max * EG-3 Amt`,
+        `const depthLfo3 = Math.min(Math.max(${s.maxLfo3} - ${s.minLfo3}, 0), 1) * ${s.amountLfo3}; // (Max - Min) * Amt`,
+        `lfo3.min = -${s.amountEg3} * depthLfo3; // EG-3 Amt から下げる量`,
+        'lfo3.max = 0;',
       ];
   }
 }
@@ -125,8 +130,13 @@ function sectionLines(section: ToneCodeSection, s: SynthSettings): string[] {
         '// EG-1 Amount (Tone.FrequencyEnvelope)',
         ...indexes.map((n) => `egOsc${n}.octaves = ${s[`amountEgOsc${n}`]}; // VCO-${n} Amt`),
         '',
-        '// LFO-1 Amount (Tone.LFO)',
-        ...indexes.map((n) => `lfoOsc${n}.amplitude.value = ${s[`amountLfoOsc${n}`]}; // VCO-${n} Amt`),
+        '// LFO-1 Amount (Tone.LFO、単位はセント)',
+        ...flat(
+          indexes.map((n) => [
+            `lfoOsc${n}.min = ${s.minLfo1} * ${s[`amountLfoOsc${n}`]} * -100; // Min * VCO-${n} Amt`,
+            `lfoOsc${n}.max = ${s.maxLfo1} * ${s[`amountLfoOsc${n}`]} * 100; // Max * VCO-${n} Amt`,
+          ]),
+        ),
       ];
     case 'vcf':
       return [
@@ -140,7 +150,7 @@ function sectionLines(section: ToneCodeSection, s: SynthSettings): string[] {
         `eg2.octaves = ${s.amountEg2} * 5; // EG-2 Amt`,
         '',
         '// LFO-2 (Tone.LFO)',
-        `lfo2.amplitude.value = ${s.amountLfo2}; // LFO-2 Amt`,
+        ...lfoRangeLines(s, 2),
       ];
     case 'vca':
       return [
@@ -148,7 +158,7 @@ function sectionLines(section: ToneCodeSection, s: SynthSettings): string[] {
         `amplifier.gain.value = ${s.amountEg3}; // EG-3 Amt`,
         '',
         '// LFO-3 (Tone.LFO)',
-        `lfo3.amplitude.value = ${s.amountLfo3}; // LFO-3 Amt`,
+        ...lfoRangeLines(s, 3),
       ];
     case 'eg1':
       return egLines(s, 1);

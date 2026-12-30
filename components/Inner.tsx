@@ -628,22 +628,20 @@ function Inner() {
     lfoOsc2.frequency.linearRampTo(frequencyLfo1, delayLfo1);
     lfoOsc3.frequency.linearRampTo(frequencyLfo1, delayLfo1);
 
-    lfoOsc1.amplitude.value = amountLfoOsc1;
-    lfoOsc2.amplitude.value = amountLfoOsc2;
-    lfoOsc3.amplitude.value = amountLfoOsc3;
-    lfoOsc1.min = minLfo1 * amountLfoOsc1 * -10;
-    lfoOsc1.max = maxLfo1 * amountLfoOsc1 * 10;
-    lfoOsc2.min = minLfo1 * amountLfoOsc2 * -10;
-    lfoOsc2.max = maxLfo1 * amountLfoOsc2 * 10;
-    lfoOsc3.min = minLfo1 * amountLfoOsc3 * -10;
-    lfoOsc3.max = maxLfo1 * amountLfoOsc3 * 10;
+    // Amt は min / max にだけ掛ける。Min / Max の 1 が 100 セント（半音）
+    lfoOsc1.min = minLfo1 * amountLfoOsc1 * -100;
+    lfoOsc1.max = maxLfo1 * amountLfoOsc1 * 100;
+    lfoOsc2.min = minLfo1 * amountLfoOsc2 * -100;
+    lfoOsc2.max = maxLfo1 * amountLfoOsc2 * 100;
+    lfoOsc3.min = minLfo1 * amountLfoOsc3 * -100;
+    lfoOsc3.max = maxLfo1 * amountLfoOsc3 * 100;
 
-    lfoOsc1.connect(osc1.frequency);
-    lfoOsc1.connect(pulseOsc1.frequency);
-    lfoOsc2.connect(osc2.frequency);
-    lfoOsc2.connect(pulseOsc2.frequency);
-    lfoOsc3.connect(osc3.frequency);
-    lfoOsc3.connect(pulseOsc3.frequency);
+    lfoOsc1.connect(osc1.detune);
+    lfoOsc1.connect(pulseOsc1.detune);
+    lfoOsc2.connect(osc2.detune);
+    lfoOsc2.connect(pulseOsc2.detune);
+    lfoOsc3.connect(osc3.detune);
+    lfoOsc3.connect(pulseOsc3.detune);
     lfoOsc1.start();
     lfoOsc2.start();
     lfoOsc3.start();
@@ -716,11 +714,11 @@ function Inner() {
     lfo2.type = waveTypeLfo2;
     lfo2.frequency.value = 0.01;
     lfo2.frequency.linearRampTo(frequencyLfo2, delayLfo2);
-    lfo2.amplitude.value = amountLfo2;
-    lfo2.min = minLfo2 * cutOff / 10;
-    lfo2.max = maxLfo2 * cutOff / 10;
+    // Cutoff を中心に上下へ揺らす。Min / Max の 1 が 300 セント（4 で 1 オクターブ）
+    lfo2.min = minLfo2 * amountLfo2 * -300;
+    lfo2.max = maxLfo2 * amountLfo2 * 300;
 
-    lfo2.connect(filter.frequency);
+    lfo2.connect(filter.detune);
     lfo2.start();
     filter.connect(eg3);
 
@@ -735,9 +733,10 @@ function Inner() {
     lfo3.type = waveTypeLfo3;
     lfo3.frequency.value = 0.01;
     lfo3.frequency.linearRampTo(frequencyLfo3, delayLfo3);
-    lfo3.amplitude.value = amountLfo3;
-    lfo3.min = minLfo3 * amountEg3;
-    lfo3.max = maxLfo3 * amountEg3;
+    // EG-3 Amt の音量を上限にして、Min と Max の差の分だけ下げる（差が 1 以上で無音まで）
+    const depthLfo3 = Math.min(Math.max(maxLfo3 - minLfo3, 0), 1) * amountLfo3;
+    lfo3.min = -amountEg3 * depthLfo3;
+    lfo3.max = 0;
     lfo3.start();
     lfo3.connect(amplifier.gain);
 
