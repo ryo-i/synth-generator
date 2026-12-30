@@ -260,7 +260,7 @@ function Lfo (props) {
         <dd>
           {inner.lfoWaveTypes.map((waveType, index) =>
             <label key={index}>
-              <input type="radio" data-type={props.type}  data-osc="lfo"  name="waveTypeLfo" value={waveType} onChange={props.changeWaveType} defaultChecked={waveType === (props.waveTypeLfo) ? true : false} />{waveType}
+              <input type="radio" data-type={props.type}  data-osc="lfo"  name={`waveTypeLfo${props.number}`} value={waveType} onChange={props.changeWaveType} checked={waveType === props.waveTypeLfo} />{waveType}
             </label>
           )}
         </dd>
@@ -1126,7 +1126,7 @@ function Inner() {
                       <dd>
                         {inner.waveTypes.map((waveType, waveIndex) =>
                           <label key={waveIndex}>
-                            <input type="radio" name={vcoData.waveTypeName[index]} data-osc={vcoData.vcoId[index]} value={waveType} onChange={changeWaveType} defaultChecked={waveType === (vcoData.waveTypeValue[index]) ? true : false} />{waveType}
+                            <input type="radio" name={vcoData.waveTypeName[index]} data-osc={vcoData.vcoId[index]} value={waveType} onChange={changeWaveType} checked={waveType === vcoData.waveTypeValue[index]} />{waveType}
                           </label>
                         )}
                       </dd>
@@ -1157,7 +1157,7 @@ function Inner() {
                     <dd>
                       {inner.noiseWaveTypes.map((type, index) =>
                         <label key={index}>
-                          <input type="radio" name='waveTypeNoise' data-osc='noise' value={type} onChange={changeWaveType} defaultChecked={type === (waveTypeNoise) ? true : false} />{type}
+                          <input type="radio" name='waveTypeNoise' data-osc='noise' value={type} onChange={changeWaveType} checked={type === waveTypeNoise} />{type}
                         </label>
                       )}
                     </dd>
@@ -1214,7 +1214,7 @@ function Inner() {
                     <dd>
                       {inner.filterTypes.map((type, index) =>
                         <label key={index}>
-                          <input type="radio" name='filterType' value={type} onChange={changeFilter} defaultChecked={type === (filterType) ? true : false} />{type}
+                          <input type="radio" name='filterType' value={type} onChange={changeFilter} checked={type === filterType} />{type}
                         </label>
                       )}
                     </dd>
@@ -1233,7 +1233,7 @@ function Inner() {
                     <dd>
                       {inner.rollOff.map((type, index) =>
                           <label key={index}>
-                            <input type="radio" name='rollOff' value={type} onChange={changeFilter} defaultChecked={type === (rollOff) ? true : false} />{type}
+                            <input type="radio" name='rollOff' value={type} onChange={changeFilter} checked={type === rollOff} />{type}
                           </label>
                         )}
                     </dd>
