@@ -4,6 +4,8 @@ import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import Data from '../data/data.json';
 import { initSettings, SynthSettings } from '../modules/synth/settings';
+import { ToneCodeSection } from '../modules/synth/toneCode';
+import ToneCode from './ToneCode';
 
 const { inner } = Data;
 import * as Tone from 'tone';
@@ -246,6 +248,7 @@ function Eg (props) {
           <input type="range" data-type={props.type} name="release" value={props.release} onChange={props.changeEg}  min="0.01" max="10" step="0.01" />
         </dd>
       </dl>
+      {props.code}
     </section>
   );
 }
@@ -283,6 +286,7 @@ function Lfo (props) {
           <input type="range" data-type={props.type} name="maxLfo" value={props.maxLfo} onChange={props.changeLfo}  min="0" max="10" step="0.01" />
         </dd>
       </dl>
+      {props.code}
     </section>
   );
 }
@@ -412,6 +416,8 @@ function Inner() {
     setSettings((prev) => ({ ...prev, [key]: value }));
   };
 
+
+  const toneCode = (section: ToneCodeSection) => <ToneCode section={section} settings={settings} />;
 
   const vcoData = {
     vcoName: ['VCO-1', 'VCO-2', 'VCO-3'],
@@ -568,6 +574,7 @@ function Inner() {
 
 
   // 鍵盤を押したら音を鳴らす
+  // 代入を変えたら modules/synth/toneCode.ts も合わせる
   const keyAttack = (e) => {
     osc1.stop();
     pulseOsc1.stop();
@@ -1148,6 +1155,7 @@ function Inner() {
                         <input type="range" name={vcoData.fineName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.fineValue[index]} onChange={changeFine}  min="-10" max="10" step="0.1" />
                       </dd>
                     </dl>
+                  {toneCode(vcoName as ToneCodeSection)}
                   </section>
                 )}
                 <section id="noise" className="synth_section">
@@ -1162,6 +1170,7 @@ function Inner() {
                       )}
                     </dd>
                   </dl>
+                  {toneCode('noise')}
                 </section>
               </TabPanel>
               <TabPanel>
@@ -1202,9 +1211,10 @@ function Inner() {
                       </>
                     )}
                   </dl>
+                  {toneCode('mixer')}
                 </section>
-                <Eg type="vco" number={1} attack={attack1} decay={decay1} sustain={sustain1} release={release1} changeEg={changeEg} />
-                <Lfo type="vco" number={1} waveTypeLfo={waveTypeLfo1} frequencyLfo={frequencyLfo1} delayLfo={delayLfo1} minLfo={minLfo1} maxLfo={maxLfo1} changeLfo={changeLfo} changeWaveType={changeWaveType} />
+                <Eg type="vco" number={1} code={toneCode('eg1')} attack={attack1} decay={decay1} sustain={sustain1} release={release1} changeEg={changeEg} />
+                <Lfo type="vco" number={1} code={toneCode('lfo1')} waveTypeLfo={waveTypeLfo1} frequencyLfo={frequencyLfo1} delayLfo={delayLfo1} minLfo={minLfo1} maxLfo={maxLfo1} changeLfo={changeLfo} changeWaveType={changeWaveType} />
               </TabPanel>
               <TabPanel>
                 <section id="vcf" className="synth_section">
@@ -1247,9 +1257,10 @@ function Inner() {
                       <input type="range" data-type="vcf" name="amountLfo" value={amountLfo2} onChange={changeLfo}  min="0" max="1" step="0.01" />
                     </dd>
                   </dl>
+                  {toneCode('vcf')}
                 </section>
-                <Eg type="vcf" number={2} attack={attack2} decay={decay2} sustain={sustain2} release={release2} changeEg={changeEg} />
-                <Lfo type="vcf" number={2} waveTypeLfo={waveTypeLfo2} frequencyLfo={frequencyLfo2} delayLfo={delayLfo2} minLfo={minLfo2} maxLfo={maxLfo2} changeLfo={changeLfo} changeWaveType={changeWaveType} />
+                <Eg type="vcf" number={2} code={toneCode('eg2')} attack={attack2} decay={decay2} sustain={sustain2} release={release2} changeEg={changeEg} />
+                <Lfo type="vcf" number={2} code={toneCode('lfo2')} waveTypeLfo={waveTypeLfo2} frequencyLfo={frequencyLfo2} delayLfo={delayLfo2} minLfo={minLfo2} maxLfo={maxLfo2} changeLfo={changeLfo} changeWaveType={changeWaveType} />
               </TabPanel>
               <TabPanel>
                 <section id="vca" className="synth_section">
@@ -1264,9 +1275,10 @@ function Inner() {
                       <input type="range" data-type="vca" name="amountLfo" value={amountLfo3} onChange={changeLfo}  min="0" max="1" step="0.01" />
                     </dd>
                   </dl>
+                  {toneCode('vca')}
                 </section>
-                <Eg type="vca" number={3} attack={attack3} decay={decay3} sustain={sustain3} release={release3} changeEg={changeEg} />
-                <Lfo type="vca" number={3} waveTypeLfo={waveTypeLfo3} frequencyLfo={frequencyLfo3} delayLfo={delayLfo3} minLfo={minLfo3} maxLfo={maxLfo3} changeLfo={changeLfo} changeWaveType={changeWaveType} />
+                <Eg type="vca" number={3} code={toneCode('eg3')} attack={attack3} decay={decay3} sustain={sustain3} release={release3} changeEg={changeEg} />
+                <Lfo type="vca" number={3} code={toneCode('lfo3')} waveTypeLfo={waveTypeLfo3} frequencyLfo={frequencyLfo3} delayLfo={delayLfo3} minLfo={minLfo3} maxLfo={maxLfo3} changeLfo={changeLfo} changeWaveType={changeWaveType} />
               </TabPanel>
               <TabPanel>
                 <section id="effector" className="synth_section">
@@ -1344,6 +1356,7 @@ function Inner() {
                       <input type="range" data-type="reverb" name="reverbWet" value={reverbWet} onChange={changeEffector}  min="0" max="1" step="0.01" />
                     </dd>
                   </dl>
+                  {toneCode('effector')}
                 </section>
               </TabPanel>
             </div>
