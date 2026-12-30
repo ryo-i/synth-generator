@@ -8,6 +8,7 @@ import { initPreset, presets, SynthPreset } from '../modules/synth/presets';
 import { ToneCodeSection } from '../modules/synth/toneCode';
 import ToneCode from './ToneCode';
 import PresetSelector from './PresetSelector';
+import RangeControl, { RangeChangeEvent } from './RangeControl';
 
 const { inner } = Data;
 import * as Tone from 'tone';
@@ -233,22 +234,10 @@ function Eg (props) {
     <section id="vca" className="synth_section">
       <h3>EG-{props.number}</h3>
       <dl>
-        <dt>Attack: {props.attack}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="attack" value={props.attack} onChange={props.changeEg}  min="0.01" max="10" step="0.01" />
-        </dd>
-        <dt>Decay: {props.decay}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="decay" value={props.decay} onChange={props.changeEg}  min="0.01" max="10" step="0.01" />
-        </dd>
-        <dt>Sustain: {props.sustain}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="sustain" value={props.sustain} onChange={props.changeEg}  min="0" max="1" step="0.01" />
-        </dd>
-        <dt>Release: {props.release}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="release" value={props.release} onChange={props.changeEg}  min="0.01" max="10" step="0.01" />
-        </dd>
+        <RangeControl label="Attack" data-type={props.type} name="attack" value={props.attack} onChange={props.changeEg} min={0.01} max={10} step={0.01} />
+        <RangeControl label="Decay" data-type={props.type} name="decay" value={props.decay} onChange={props.changeEg} min={0.01} max={10} step={0.01} />
+        <RangeControl label="Sustain" data-type={props.type} name="sustain" value={props.sustain} onChange={props.changeEg} min={0} max={1} step={0.01} />
+        <RangeControl label="Release" data-type={props.type} name="release" value={props.release} onChange={props.changeEg} min={0.01} max={10} step={0.01} />
       </dl>
       {props.code}
     </section>
@@ -270,23 +259,11 @@ function Lfo (props) {
           )}
         </dd>
         <hr />
-        <dt>Frequency: {props.frequencyLfo}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="frequencyLfo" value={props.frequencyLfo} onChange={props.changeLfo}  min="0.01" max="30" step="0.01" />
-        </dd>
-        <dt>Delay: {props.delayLfo}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="delayLfo" value={props.delayLfo} onChange={props.changeLfo}  min="0" max="10" step="0.01" />
-        </dd>
+        <RangeControl label="Frequency" data-type={props.type} name="frequencyLfo" value={props.frequencyLfo} onChange={props.changeLfo} min={0.1} max={30} step={0.1} inputStep={0.01} inputMin={0.01} />
+        <RangeControl label="Delay" data-type={props.type} name="delayLfo" value={props.delayLfo} onChange={props.changeLfo} min={0} max={10} step={0.1} inputStep={0.01} />
         <hr />
-        <dt>Min: {props.minLfo}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="minLfo" value={props.minLfo} onChange={props.changeLfo}  min="0" max="10" step="0.01" />
-        </dd>
-        <dt>Max: {props.maxLfo}</dt>
-        <dd>
-          <input type="range" data-type={props.type} name="maxLfo" value={props.maxLfo} onChange={props.changeLfo}  min="0" max="10" step="0.01" />
-        </dd>
+        <RangeControl label="Min" data-type={props.type} name="minLfo" value={props.minLfo} onChange={props.changeLfo} min={0} max={10} step={0.1} inputStep={0.01} />
+        <RangeControl label="Max" data-type={props.type} name="maxLfo" value={props.maxLfo} onChange={props.changeLfo} min={0} max={10} step={0.1} inputStep={0.01} />
       </dl>
       {props.code}
     </section>
@@ -847,7 +824,7 @@ function Inner() {
 
 
   // パルス幅変更
-  const changePulseWidth= (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changePulseWidth= (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
@@ -865,7 +842,7 @@ function Inner() {
 
 
   // オクターブ変更
-  const changeOctave = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeOctave = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
@@ -883,7 +860,7 @@ function Inner() {
 
 
   // 音階変更
-  const changeCoarse = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeCoarse = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
@@ -901,7 +878,7 @@ function Inner() {
 
 
   // 半音階以下の変更
-  const changeFine = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeFine = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
@@ -919,7 +896,7 @@ function Inner() {
 
 
   // MIXER設定
-  const changeMixer = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeMixer = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const oscType: string = e.target.dataset.osc;
 
@@ -941,7 +918,7 @@ function Inner() {
 
 
   // VCF設定
-  const changeFilter = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeFilter = (e: RangeChangeEvent): void => {
     const keyValue: string = String(e.target.value);
     const keyName: string = e.target.name;
 
@@ -963,7 +940,7 @@ function Inner() {
 
 
   // EG設定
-  const changeEg = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeEg = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const keyName: string = e.target.name;
     const keyType: string = e.target.dataset.type;
@@ -1007,7 +984,7 @@ function Inner() {
 
 
   // LFO設定
-  const changeLfo = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeLfo = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const keyName: string = e.target.name;
     const keyType: string = e.target.dataset.type;
@@ -1051,7 +1028,7 @@ function Inner() {
 
 
   // Effector設定
-  const changeEffector = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  const changeEffector = (e: RangeChangeEvent): void => {
     const keyValue: number = Number(e.target.value);
     const keyName: string = e.target.name;
 
@@ -1145,23 +1122,11 @@ function Inner() {
                           </label>
                         )}
                       </dd>
-                      <dt>Pulse Width: {vcoData.pulseWidthValue[index]}（{vcoData.pulseWidthValue[index] * 50 + 50}％）</dt>
-                      <dd>
-                        <input type="range" name={vcoData.pulseWidthName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.pulseWidthValue[index]} onChange={changePulseWidth}  min="0" max="1" step="0.02" />
-                      </dd>
+                      <RangeControl label="Pulse Width" unit={`（${Math.round(vcoData.pulseWidthValue[index] * 50 + 50)}％）`} name={vcoData.pulseWidthName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.pulseWidthValue[index]} onChange={changePulseWidth} min={0} max={1} step={0.02} />
                       <hr />
-                      <dt>Octave: {vcoData.octaveValue[index]}</dt>
-                      <dd>
-                        <input type="range" name={vcoData.octaveName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.octaveValue[index]} onChange={changeOctave}  min="-3" max="3" />
-                      </dd>
-                      <dt>Coarse: {vcoData.coarseValue[index]}</dt>
-                      <dd>
-                        <input type="range" name={vcoData.coarseName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.coarseValue[index]} onChange={changeCoarse}  min="-12" max="12" />
-                      </dd>
-                      <dt>Fine: {vcoData.fineValue[index]}</dt>
-                      <dd>
-                        <input type="range" name={vcoData.fineName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.fineValue[index]} onChange={changeFine}  min="-10" max="10" step="0.1" />
-                      </dd>
+                      <RangeControl label="Octave" name={vcoData.octaveName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.octaveValue[index]} onChange={changeOctave} min={-3} max={3} />
+                      <RangeControl label="Coarse" name={vcoData.coarseName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.coarseValue[index]} onChange={changeCoarse} min={-12} max={12} />
+                      <RangeControl label="Fine" name={vcoData.fineName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.fineValue[index]} onChange={changeFine} min={-10} max={10} step={0.1} />
                     </dl>
                   {toneCode(vcoName as ToneCodeSection)}
                   </section>
@@ -1187,36 +1152,18 @@ function Inner() {
                   <dl>
                     <h4>Gain</h4>
                     {inner.vcoName.map((vcoName, index) =>
-                      <>
-                        <dt>{vcoData.vcoName[index]}: {vcoData.mixerValue[index]}</dt>
-                        <dd>
-                          <input type="range" name={vcoData.mixerName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.mixerValue[index]} onChange={changeMixer}  min="0" max="1" step="0.01" />
-                        </dd>
-                      </>
+                      <RangeControl key={vcoName} label={vcoData.vcoName[index]} name={vcoData.mixerName[index]} data-osc={vcoData.vcoId[index]} value={vcoData.mixerValue[index]} onChange={changeMixer} min={0} max={1} step={0.01} />
                     )}
-                    <dt>Noise: {mixerNoise}</dt>
-                    <dd>
-                      <input type="range" name="mixerNoise" data-osc="noise" value={mixerNoise} onChange={changeMixer}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="Noise" name="mixerNoise" data-osc="noise" value={mixerNoise} onChange={changeMixer} min={0} max={1} step={0.01} />
                     <hr />
                     <h4>EG-1 Amount</h4>
                     {inner.vcoName.map((vcoName, index) =>
-                      <>
-                        <dt>{vcoData.vcoName[index]}Amt (octaves): {vcoData.amountEgOscValue[index]}</dt>
-                        <dd>
-                          <input type="range" data-type={vcoName} name="amountEg" value={vcoData.amountEgOscValue[index]} onChange={changeEg}  min="0" max="1" step="0.01" />
-                        </dd>
-                      </>
+                      <RangeControl key={vcoName} label={`${vcoData.vcoName[index]}Amt (octaves)`} data-type={vcoName} name="amountEg" value={vcoData.amountEgOscValue[index]} onChange={changeEg} min={0} max={1} step={0.01} />
                     )}
                     <hr />
                     <h4>LFO-1 Amount</h4>
                     {inner.vcoName.map((vcoName, index) =>
-                      <>
-                        <dt>{vcoData.vcoName[index]}Amt (amplitude): {vcoData.amountLfoOscValue[index]}</dt>
-                        <dd>
-                          <input type="range" data-type={vcoName} name="amountLfo" value={vcoData.amountLfoOscValue[index]} onChange={changeLfo}  min="0" max="1" step="0.01" />
-                        </dd>
-                      </>
+                      <RangeControl key={vcoName} label={`${vcoData.vcoName[index]}Amt (amplitude)`} data-type={vcoName} name="amountLfo" value={vcoData.amountLfoOscValue[index]} onChange={changeLfo} min={0} max={1} step={0.01} />
                     )}
                   </dl>
                   {toneCode('mixer')}
@@ -1237,15 +1184,9 @@ function Inner() {
                       )}
                     </dd>
                     <hr />
-                    <dt>Frequency (cut off): {cutOff}Hz</dt>
-                    <dd>
-                      <input type="range" name="cutOff" value={cutOff} onChange={changeFilter}  min="20" max="10000" step="1" />
-                    </dd>
+                    <RangeControl label="Frequency (cut off)" unit="Hz" name="cutOff" value={cutOff} onChange={changeFilter} min={20} max={10000} step={1} />
                     <hr />
-                    <dt>Q (Resonance): {resonance}</dt>
-                    <dd>
-                      <input type="range" name="resonance" value={resonance} onChange={changeFilter}  min="0" max="10" step="0.1" />
-                    </dd>
+                    <RangeControl label="Q (Resonance)" name="resonance" value={resonance} onChange={changeFilter} min={0} max={10} step={0.1} />
                     <hr />
                     <dt>Roll off: {rollOff}dB/oct</dt>
                     <dd>
@@ -1256,14 +1197,8 @@ function Inner() {
                         )}
                     </dd>
                     <hr />
-                    <dt>EG-2 Amt (octaves): {amountEg2}</dt>
-                    <dd>
-                      <input type="range" data-type="vcf" name="amountEg" value={amountEg2} onChange={changeEg}  min="0" max="1" step="0.01" />
-                    </dd>
-                    <dt>LFO-2 Amt (amplitude): {amountLfo2}</dt>
-                    <dd>
-                      <input type="range" data-type="vcf" name="amountLfo" value={amountLfo2} onChange={changeLfo}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="EG-2 Amt (octaves)" data-type="vcf" name="amountEg" value={amountEg2} onChange={changeEg} min={0} max={1} step={0.01} />
+                    <RangeControl label="LFO-2 Amt (amplitude)" data-type="vcf" name="amountLfo" value={amountLfo2} onChange={changeLfo} min={0} max={1} step={0.01} />
                   </dl>
                   {toneCode('vcf')}
                 </section>
@@ -1274,14 +1209,8 @@ function Inner() {
                 <section id="vca" className="synth_section">
                   <h3>VCA</h3>
                   <dl>
-                    <dt>EG-3 Amt (gain): {amountEg3}</dt>
-                    <dd>
-                      <input type="range" data-type="vca" name="amountEg" value={amountEg3} onChange={changeEg}  min="0" max="1" step="0.01" />
-                    </dd>
-                    <dt>LFO-3 Amt (amplitude): {amountLfo3}</dt>
-                    <dd>
-                      <input type="range" data-type="vca" name="amountLfo" value={amountLfo3} onChange={changeLfo}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="EG-3 Amt (gain)" data-type="vca" name="amountEg" value={amountEg3} onChange={changeEg} min={0} max={1} step={0.01} />
+                    <RangeControl label="LFO-3 Amt (amplitude)" data-type="vca" name="amountLfo" value={amountLfo3} onChange={changeLfo} min={0} max={1} step={0.01} />
                   </dl>
                   {toneCode('vca')}
                 </section>
@@ -1293,76 +1222,23 @@ function Inner() {
                   <h3>EFFECTOR</h3>
                   <dl>
                     <h4>Distortion</h4>
-                    <dt>
-                      Distortion: {distortionValue}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="distortion" name="distortionValue" value={distortionValue} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
-                    <dt>
-                      Wet: {distortionWet}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="distortion" name="distortionWet" value={distortionWet} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="Distortion" data-type="distortion" name="distortionValue" value={distortionValue} onChange={changeEffector} min={0} max={1} step={0.01} />
+                    <RangeControl label="Wet" data-type="distortion" name="distortionWet" value={distortionWet} onChange={changeEffector} min={0} max={1} step={0.01} />
                     <hr />
                     <h4>Chorus</h4>
-                    <dt>
-                      Frequency: {chorusFrequency}Hz
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="chorus" name="chorusFrequency" value={chorusFrequency} onChange={changeEffector}  min="0" max="10" step="0.1" />
-                    </dd>
-                    <dt>
-                      Delay Time: {chorusDelayTime}ms
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="chorus" name="chorusDelayTime" value={chorusDelayTime} onChange={changeEffector}  min="0" max="30" step="0.5" />
-                    </dd>
-                    <dt>
-                      Depth: {chorusDepth}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="chorus" name="chorusDepth" value={chorusDepth} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
-                    <dt>
-                      Wet: {chorusWet}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="chorus" name="chorusWet" value={chorusWet} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="Frequency" unit="Hz" data-type="chorus" name="chorusFrequency" value={chorusFrequency} onChange={changeEffector} min={0} max={10} step={0.1} />
+                    <RangeControl label="Delay Time" unit="ms" data-type="chorus" name="chorusDelayTime" value={chorusDelayTime} onChange={changeEffector} min={0} max={30} step={0.5} />
+                    <RangeControl label="Depth" data-type="chorus" name="chorusDepth" value={chorusDepth} onChange={changeEffector} min={0} max={1} step={0.01} />
+                    <RangeControl label="Wet" data-type="chorus" name="chorusWet" value={chorusWet} onChange={changeEffector} min={0} max={1} step={0.01} />
                     <hr />
                     <h4>Delay</h4>
-                    <dt>
-                      Delay Time: {delayTime}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="delay" name="delayTime" value={delayTime} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
-                    <dt>Delay Feedback: {delayFeedback}</dt>
-                    <dd>
-                      <input type="range" data-type="delay" name="delayFeedback" value={delayFeedback} onChange={changeEffector}  min="0" max="0.9" step="0.01" />
-                    </dd>
-                    <dt>
-                      Wet: {delayWet}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="delay" name="delayWet" value={delayWet} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="Delay Time" data-type="delay" name="delayTime" value={delayTime} onChange={changeEffector} min={0} max={1} step={0.01} />
+                    <RangeControl label="Delay Feedback" data-type="delay" name="delayFeedback" value={delayFeedback} onChange={changeEffector} min={0} max={0.9} step={0.01} />
+                    <RangeControl label="Wet" data-type="delay" name="delayWet" value={delayWet} onChange={changeEffector} min={0} max={1} step={0.01} />
                     <hr />
                     <h4>Reverb</h4>
-                    <dt>
-                      Reverb Decay: {reverbDecay}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="reverb" name="reverbDecay" value={reverbDecay} onChange={changeEffector}  min="0.01" max="10" step="0.01" />
-                    </dd>
-                    <dt>
-                      Wet: {reverbWet}
-                    </dt>
-                    <dd>
-                      <input type="range" data-type="reverb" name="reverbWet" value={reverbWet} onChange={changeEffector}  min="0" max="1" step="0.01" />
-                    </dd>
+                    <RangeControl label="Reverb Decay" data-type="reverb" name="reverbDecay" value={reverbDecay} onChange={changeEffector} min={0.01} max={10} step={0.01} />
+                    <RangeControl label="Wet" data-type="reverb" name="reverbWet" value={reverbWet} onChange={changeEffector} min={0} max={1} step={0.01} />
                   </dl>
                   {toneCode('effector')}
                 </section>
