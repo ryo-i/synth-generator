@@ -280,85 +280,83 @@ Chorus の Frequency は、音程が揺れすぎないように Init より遅�
 - VCO-1 の Wave を triangle、EG-2 の Decay を `0.08` 前後、Amt を `0.4` 前後にすると、柔らかいソフトプラックになる。
 - Wave を pulse にすると、空洞のあるプラックになる。
 
-## 808キック
+## 808キック（808 Kick）
 
-サイン波の低い音程を、EG-1 で一気に下げて減衰させるキックです。このアプリの EG-1 は最大1オクターブなので、本物の 808 ほど深くは落ちません。鍵盤の低い音で確認します。
+サイン波の低い音程を、EG-1 で一気に下げて減衰させるキックです。このアプリの EG-1 は最大1オクターブなので、本物の 808 ほど深くは落ちません。Octave を `-2` にしているので、画面を開いたときに見える C4 あたりの鍵盤で鳴らせます。
+
+ドラムの3つは、短く押しても同じ長さで鳴るように、Release を Decay と同じ値にしています。エフェクトはすべて切っています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 Wave | sine |
-| VCO-1 Octave | -2 |
-| VCO-1 Gain | 0.7 |
-| VCO-2 / VCO-3 / Noise Gain | 0 |
-| EG-1 Attack / Decay / Sustain / Release | 0.01 / 0.08〜0.15 / 0 / 0.05 |
+| VCO-1 Wave / Octave / Gain | sine / -2 / 0.75 |
+| EG-1 Attack / Decay / Sustain / Release | 0.01 / 0.25 / 0 / 0.25 |
 | EG-1 VCO-1 Amt | 1 |
 | Filter | lowpass |
-| Cutoff | 200〜400 |
+| Cutoff | 400 |
 | Q | 0.5 |
 | EG-2 Amt | 0 |
-| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.4〜0.8 / 0 / 0.2 |
-| Distortion / Chorus / Delay / Reverb Wet | 0 |
+| EG-3 Attack / Decay / Sustain / Release | 0.01 / 1.5 / 0 / 1.5 |
 
 ### 変えるとこうなる
 
-- EG-3 の Decay を `1.0`〜`1.5` に伸ばすと、長く残る太い 808 キックになる。ヒップホップやトラップの低い胴に近づく。
-- EG-3 の Decay を `0.2` 前後まで短くすると、締まった短いキックになる。
-- Noise の Gain を `0.1`〜`0.2`、EG-3 はそのまま短く使うと、出だしにクリックが付く。
-- Distortion を少し足し、Decay を短くすると、ハウスやヒップホップで前に出る強いキックになる。
-- Cutoff を上げると胴が明るくなり、下げるとよりサブ寄りのキックになる。
-- Wave を triangle にすると、サインより少し太いキックになる。
+- EG-3 の Decay と Release を `5` 前後に伸ばすと、長く残る太い 808 キックになる。ヒップホップやトラップの低い胴に近づく。
+- EG-3 の Decay と Release を `0.6` 前後まで短くすると、締まった短いキックになる。
+- Noise の Gain を `0.2` 前後、EG-2 の Decay と Release を `0.06` 前後、Amt を `0.8` 前後にすると、出だしにクリックが付く。Cutoff が低いままだと Noise が通らないので、EG-2 で一瞬だけ開く。
+- Distortion Wet を `0.4` 前後にし、EG-3 の Decay と Release を `1` 前後にすると、ハウスやヒップホップで前に出る強いキックになる。小さなスピーカーでも聞こえやすくなる。
+- Wave を triangle にすると、サインより少し太いキックになる。このとき Cutoff を上げると胴が明るくなり、下げるとよりサブ寄りのキックになる。
 
-## 808スネア
+## 808スネア（808 Snare）
 
-短い胴の音に Noise を重ね、すぐ減衰させます。
+胴の音に Noise を重ね、すぐ減衰させます。胴は高さの違う triangle を2つ重ね、EG-1 で音程を少しだけ下げています。C4 を押すと、胴が本物の 808 に近い高さで鳴ります。
+
+胴と Noise は同じフィルターを通ります。bandpass で Noise に合わせると胴が削れるので、lowpass にしています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 Wave | triangle |
-| VCO-1 Octave | -1 |
-| VCO-1 Gain | 0.3 |
-| Noise Wave | white |
-| Noise Gain | 0.4 |
-| Filter | bandpass または lowpass |
-| Cutoff | 2000〜4000 |
-| Q | 1〜2 |
+| VCO-1 Wave / Octave / Coarse / Gain | triangle / -1 / +5 / 0.3 |
+| VCO-2 Wave / Coarse / Gain | triangle / +4 / 0.12 |
+| Noise Wave / Gain | white / 0.8 |
+| EG-1 Attack / Decay / Sustain / Release | 0.01 / 0.1 / 0 / 0.1 |
+| EG-1 VCO-1 / VCO-2 Amt | 0.3 / 0.3 |
+| Filter | lowpass |
+| Cutoff | 6000 |
+| Q | 0.5 |
 | EG-2 Amt | 0 |
-| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.15〜0.25 / 0 / 0.08 |
-| Reverb Wet | 0 |
+| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.5 / 0 / 0.5 |
 
 ### 変えるとこうなる
 
-- VCO-1 の Gain を上げ、Noise を下げると、胴が太いスネアになる。
-- Noise の Gain を上げ、Filter を highpass にすると、明るく薄いスネアになる。
-- EG-3 の Decay を `0.3` 前後に伸ばすと、余韻のあるスネアになる。
-- EG-3 の Decay を `0.1` 前後にすると、タイトなスネアになる。
-- Distortion を少し足すと、前に出る強いスネアになる。
+- VCO-1 の Gain を `0.5` 前後、Noise の Gain を `0.5` 前後にすると、胴が太いスネアになる。
+- Filter を highpass、Cutoff を `1000` 前後にすると、明るく薄いスネアになる。
+- EG-3 の Decay と Release を `0.8` 前後に伸ばすと、余韻のあるスネアになる。
+- EG-3 の Decay と Release を `0.3` 前後にすると、タイトなスネアになる。
+- Distortion Wet を `0.2` 前後にすると、前に出る強いスネアになる。
 - Cutoff を下げるとこもったスネア、上げるとパキッとしたスネアになる。
 
-## 808ハット
+## 808ハット（808 Hi-Hat）
 
-Noise を highpass で細くし、短く切ります。
+Noise を highpass で細くし、短く切ります。本物の 808 は矩形波を重ねて金属っぽさを作るので、ここでも高さの合わない pulse を2つ混ぜています。
 
 | 項目 | 値 |
 | --- | --- |
-| VCO-1 / VCO-2 / VCO-3 Gain | 0 |
-| Noise Wave | white |
-| Noise Gain | 0.35 |
+| VCO-1 Wave / Coarse / Gain | pulse / -4 / 0.3 |
+| VCO-2 Wave / Coarse / Gain | pulse / +6 / 0.3 |
+| Noise Wave / Gain | white / 0.5 |
 | Filter | highpass |
-| Cutoff | 6000〜8000 |
-| Q | 0.5〜1 |
+| Cutoff | 7000 |
+| Q | 1 |
+| Roll off | -24 |
 | EG-2 Amt | 0 |
-| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.04〜0.08 / 0 / 0.04 |
-| Reverb Wet | 0 |
+| EG-3 Attack / Decay / Sustain / Release | 0.01 / 0.15 / 0 / 0.15 |
 
 ### 変えるとこうなる
 
-- EG-3 の Decay を `0.03` 前後にすると、閉じたハットになる。
-- EG-3 の Decay を `0.2`〜`0.4` に伸ばすと、開いたハットになる。
-- Cutoff を下げると、少し太いハットやシェイカー寄りになる。
-- Noise を pink にすると、白いノイズより柔らかいハットになる。
-- Q を上げると、金属っぽい細いハットになる。
-- Reverb を少し足すと、部屋鳴りのあるハットになる。ドラムではまず Dry で確認する。
+- EG-3 の Decay と Release を `0.1` 前後にすると、さらに短い閉じたハットになる。
+- EG-3 の Decay と Release を `0.6`〜`1.2` に伸ばすと、開いたハットになる。
+- Cutoff を `4000` 前後まで下げると、少し太いハットやシェイカー寄りになる。
+- Noise を pink、Gain を `1`、Cutoff を `4000` 前後にすると、白いノイズより柔らかいハットになる。pink は高い音が少ないので、Gain と Cutoff も合わせて変える。
+- Q を `4` 前後に上げると、金属っぽい細いハットになる。音が大きくなるので、Noise の Gain は `0.3` 前後に下げる。
+- Reverb Wet を少し上げると、部屋鳴りのあるハットになる。ドラムではまず Dry で確認する。
 
 ## 対象外
 
