@@ -17,6 +17,9 @@ import * as Tone from 'tone';
 const keyWidth = 40;
 const keyLlength = 52;
 
+// 消音と消音解除のとき、出力を絞る時間（秒）。ぷつっという音を避けるため、一瞬だけ絞る
+const muteRampTime = 0.02;
+
 // CSS in JS
 const flashing = keyframes`
   0%, 100% {
@@ -152,6 +155,9 @@ const ScalePlayer = styled.div`
     position: sticky;
     z-index: 200;
     top: 146px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     .react-tabs__tab-list {
       margin: 0 0 5px;
       border: none;
@@ -163,6 +169,29 @@ const ScalePlayer = styled.div`
         border-radius: 5px;
         &--selected {
           background: #fff;
+        }
+      }
+    }
+    /* Hold と Mute は鍵盤の真下に置き、スクロールしても見えるようにする */
+    .key_controls {
+      display: flex;
+      gap: 5px;
+      margin: 0 0 5px;
+      margin-left: auto;
+      button {
+        font-size: 10px;
+        padding: 6px 12px;
+        border: 1px solid #333;
+        background: #666;
+        color: #fff;
+        border-radius: 5px;
+        &:hover {
+          opacity: 0.8;
+          cursor: pointer;
+        }
+        &[aria-pressed='true'] {
+          background: #fff;
+          color: #333;
         }
       }
     }
@@ -341,6 +370,11 @@ function Inner() {
   const [chorus, setChorus] = useState(null);
   const [delay, setDelay] = useState(null);
   const [reverb, setReverb] = useState(null);
+  // (OUTPUT) 消音に使う。最後に出力先へつなぐ
+  const [outputGain, setOutputGain] = useState(null);
+  // (KEY)
+  const [isHold, setIsHold] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [preset, setPreset] = useState<SynthPreset>(initPreset);
   const [settings, setSettings] = useState<SynthSettings>(() => cloneSettings(initPreset.settings));
   const {
@@ -545,6 +579,7 @@ function Inner() {
     setChorus(new Tone.Chorus().start());
     setDelay(new Tone.FeedbackDelay());
     setReverb(new Tone.Reverb(reverbDecay));
+    setOutputGain(new Tone.Gain(1).toDestination());
   },[]);
 
 
@@ -556,6 +591,12 @@ function Inner() {
 
   // lfo3 を amplifier.gain につないだかどうか。つなぐと gain の値が 0 に戻るので、最初の1回だけつなぐ
   const lfo3Connected = useRef(false);
+
+  // Hold の状態。鍵盤の pointer の処理から最新の値を読むので、state と合わせて ref にも持つ
+  const holdRef = useRef(false);
+
+  // Hold で離鍵したあとも鳴らしている音。Hold をオフにしたときに止める
+  const sustainingRef = useRef(false);
 
   useEffect(() => () => {
     if (stopWatchingRelease.current) stopWatchingRelease.current();
@@ -571,6 +612,12 @@ function Inner() {
   // 鍵盤を押したら音を鳴らす
   // 代入を変えたら modules/synth/toneCode.ts と modules/synth/liveUpdate.ts も合わせる
   const keyAttack = (e) => {
+    // 消音中は鳴らさない
+    if (isMuted) return;
+
+    // 押したので、離鍵後も鳴らし続けていた音は次の音に置き換わる
+    sustainingRef.current = false;
+
     // stop、start、triggerAttack は同じ時刻で行い、止めてから鳴らすまでのすき間をなくす
     const now = Tone.now();
     osc1.stop(now);
@@ -798,7 +845,8 @@ function Inner() {
       reverb.decay = reverbDecay;
     }
     reverb.wet.value = reverbWet;
-    reverb.toDestination();
+    // 消音で残響も止められるよう、出力先に直接つながず、消音用の Gain を通す
+    reverb.connect(outputGain);
 
     liveNote.current = startLiveNote(keyValue, settings);
   };
@@ -821,6 +869,11 @@ function Inner() {
     const handleRelease = (e: PointerEvent) => {
       if (e.pointerId !== pointerId) return;
       stopWatching();
+      // Hold 中は離しても止めない。Hold をオフにしたとき、または消音したときに止める
+      if (holdRef.current) {
+        sustainingRef.current = true;
+        return;
+      }
       keyRelease();
     };
     const stopWatching = () => {
@@ -831,6 +884,38 @@ function Inner() {
     window.addEventListener('pointerup', handleRelease);
     window.addEventListener('pointercancel', handleRelease);
     stopWatchingRelease.current = stopWatching;
+  };
+
+
+  // Hold のオンとオフ
+  const toggleHold = (): void => {
+    const next = !holdRef.current;
+    holdRef.current = next;
+    setIsHold(next);
+    // オフにしたとき、離鍵後も鳴らしていた音は離鍵と同じように止める。押したままの鍵は、離したときに止まる
+    if (!next && sustainingRef.current) {
+      sustainingRef.current = false;
+      keyRelease();
+    }
+  };
+
+
+  // 消音のオンとオフ
+  const toggleMute = (): void => {
+    const next = !isMuted;
+    setIsMuted(next);
+    const immediate = Tone.immediate();
+    // 出力を絞るので、Hold 中の音や残響もすぐ止まる
+    outputGain.gain.linearRampTo(next ? 0 : 1, muteRampTime, immediate);
+    if (!next) return;
+
+    // 発振器も止めて、消音を解いたあとに前の音が戻らないようにする。次の鍵盤は keyAttack が鳴らし直す
+    const stopAt = Tone.now();
+    [osc1, osc2, osc3, pulseOsc1, pulseOsc2, pulseOsc3, noiseOsc, lfoOsc1, lfoOsc2, lfoOsc3, lfo2, lfo3]
+      .forEach((source) => source.stop(stopAt));
+    if (liveNote.current) liveNote.current.dispose();
+    liveNote.current = null;
+    sustainingRef.current = false;
   };
 
 
@@ -1163,6 +1248,24 @@ function Inner() {
                   <Tab>VCA</Tab>
                   <Tab>EFX</Tab>
               </TabList>
+              <div className="key_controls">
+                <button
+                  type="button"
+                  aria-pressed={isHold}
+                  title="オンのあいだは、鍵盤を離しても音が鳴り続ける"
+                  onClick={toggleHold}
+                >
+                  Hold
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={isMuted}
+                  title="押すと鳴っている音をすぐ止め、消音中は鍵盤を押しても鳴らない"
+                  onClick={toggleMute}
+                >
+                  Mute
+                </button>
+              </div>
             </nav>
             <div id="synth_pannels">
               <PresetSelector
