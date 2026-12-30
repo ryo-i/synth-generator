@@ -1297,7 +1297,7 @@ function Inner() {
                       Distortion: {distortionValue}
                     </dt>
                     <dd>
-                      <input type="range" data-type="distortion" name="distortionValue" value={distortionValue} onChange={changeEffector}  min="0" max="10" step="0.01" />
+                      <input type="range" data-type="distortion" name="distortionValue" value={distortionValue} onChange={changeEffector}  min="0" max="1" step="0.01" />
                     </dd>
                     <dt>
                       Wet: {distortionWet}
@@ -1311,13 +1311,13 @@ function Inner() {
                       Frequency: {chorusFrequency}Hz
                     </dt>
                     <dd>
-                      <input type="range" data-type="chorus" name="chorusFrequency" value={chorusFrequency} onChange={changeEffector}  min="0" max="10000" step="1" />
+                      <input type="range" data-type="chorus" name="chorusFrequency" value={chorusFrequency} onChange={changeEffector}  min="0" max="10" step="0.1" />
                     </dd>
                     <dt>
                       Delay Time: {chorusDelayTime}ms
                     </dt>
                     <dd>
-                      <input type="range" data-type="chorus" name="chorusDelayTime" value={chorusDelayTime} onChange={changeEffector}  min="0" max="1000" step="1" />
+                      <input type="range" data-type="chorus" name="chorusDelayTime" value={chorusDelayTime} onChange={changeEffector}  min="0" max="30" step="0.5" />
                     </dd>
                     <dt>
                       Depth: {chorusDepth}
@@ -1352,7 +1352,7 @@ function Inner() {
                     <hr />
                     <h4>Reverb</h4>
                     <dt>
-                      Reverb Delay: {reverbDecay}
+                      Reverb Decay: {reverbDecay}
                     </dt>
                     <dd>
                       <input type="range" data-type="reverb" name="reverbDecay" value={reverbDecay} onChange={changeEffector}  min="0.01" max="10" step="0.01" />

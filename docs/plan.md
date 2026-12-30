@@ -113,9 +113,11 @@ LFO-1 と LFO-2 の接続先を `frequency` から `detune` に変え、セン�
 
 #### コミット 5-4: エフェクトのバーの範囲と表示を直す
 
-- [ ] **Chorus の Frequency と Delay Time の範囲を、コーラスとして使える幅にする。** いまは 0〜10000Hz、0〜1000ms で、よく使う 1Hz 前後や数 ms を選びにくい。
-- [ ] **Distortion の範囲を、Tone.js の目安である 0〜1 にする。**
-- [ ] **「Reverb Delay」を「Reverb Decay」に直す。** 中身は残響の長さ。
+よく使う値を選びやすくするため、Chorus の Frequency を 0〜10Hz、Delay Time を 0〜30ms に、Distortion を 0〜1 に狭めました。表示名も中身に合わせて「Reverb Decay」にしました。
+
+- [x] **Chorus の Frequency と Delay Time の範囲を、コーラスとして使える幅にする。** もとは 0〜10000Hz、0〜1000ms で、よく使う 1Hz 前後や数 ms を選びにくかった。
+- [x] **Distortion の範囲を、Tone.js の目安である 0〜1 にする。**
+- [x] **「Reverb Delay」を「Reverb Decay」に直す。** 中身は残響の長さ。
 
 #### コミット 5-5: Init の値を見直す
 

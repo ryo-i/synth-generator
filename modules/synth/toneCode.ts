@@ -194,7 +194,7 @@ function sectionLines(section: ToneCodeSection, s: SynthSettings): string[] {
         '',
         '// Reverb',
         'const reverb = new Tone.Reverb();',
-        `reverb.decay = ${s.reverbDecay}; // Reverb Delay`,
+        `reverb.decay = ${s.reverbDecay}; // Reverb Decay`,
         `reverb.wet.value = ${s.reverbWet}; // Wet`,
       ];
   }
