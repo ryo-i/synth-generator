@@ -3,6 +3,7 @@ import styled, { keyframes } from 'styled-components';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import Data from '../data/data.json';
+import { initSettings, SynthSettings } from '../modules/synth/settings';
 
 const { inner } = Data;
 import * as Tone from 'tone';
@@ -301,27 +302,7 @@ function Inner() {
   const [pulseOsc2, setPulseOsc2] = useState(null);
   const [pulseOsc3, setPulseOsc3] = useState(null);
   const [noiseOsc, setNoiseOsc] = useState(null);
-  const [waveType1, setWaveType1] = useState('sawtooth');
-  const [waveType2, setWaveType2] = useState('sawtooth');
-  const [waveType3, setWaveType3] = useState('sawtooth');
-  const [waveTypeNoise, setWaveTypeNoise] = useState('white');
-  const [pulseWidth1, setPulseWidth1] = useState(0);
-  const [pulseWidth2, setPulseWidth2] = useState(0);
-  const [pulseWidth3, setPulseWidth3] = useState(0);
   // (MIXER)
-  const [octave1, setOctave1] = useState(0);
-  const [octave2, setOctave2] = useState(0);
-  const [octave3, setOctave3] = useState(0);
-  const [coarse1, setCoarse1] = useState(0);
-  const [coarse2, setCoarse2] = useState(0);
-  const [coarse3, setCoarse3] = useState(0);
-  const [fine1, setFine1] = useState(0);
-  const [fine2, setFine2] = useState(0);
-  const [fine3, setFine3] = useState(0);
-  const [mixer1, setMixer1] = useState(0.5);
-  const [mixer2, setMixer2] = useState(0);
-  const [mixer3, setMixer3] = useState(0);
-  const [mixerNoise, setMixerNoise] = useState(0);
   const [gain1, setGain1] = useState(null);
   const [gain2, setGain2] = useState(null);
   const [gain3, setGain3] = useState(null);
@@ -329,77 +310,107 @@ function Inner() {
   const [gainMaster, setGainMaster] = useState(null);
   // (VCF)
   const [filter, setFilter] = useState(null);
-  const [filterType, setFilterType] = useState('lowpass');
-  const [cutOff, setCutOff] = useState(10000);
-  const [resonance, setResonance] = useState(0);
-  const [rollOff, setRollOff] = useState(-12);
   // (VCA)
   const [amplifier, setAmplifier] = useState(null);
   // (EG)
   const [egOsc1, setEgOsc1] = useState(null);
   const [egOsc2, setEgOsc2] = useState(null);
   const [egOsc3, setEgOsc3] = useState(null);
-  const [attack1, setAttack1] = useState(0.01);
-  const [decay1, setDecay1] = useState(0.01);
-  const [sustain1, setSustain1] = useState(0);
-  const [release1, setRelease1] = useState(0.01);
-  const [amountEgOsc1, setAmountEgOsc1] = useState(0);
-  const [amountEgOsc2, setAmountEgOsc2] = useState(0);
-  const [amountEgOsc3, setAmountEgOsc3] = useState(0);
   const [eg2, setEg2] = useState(null);
-  const [attack2, setAttack2] = useState(0.01);
-  const [decay2, setDecay2] = useState(0.01);
-  const [sustain2, setSustain2] = useState(0);
-  const [release2, setRelease2] = useState(0.01);
-  const [amountEg2, setAmountEg2] = useState(1);
   const [eg3, setEg3] = useState(null);
-  const [attack3, setAttack3] = useState(0.01);
-  const [decay3, setDecay3] = useState(0.01);
-  const [sustain3, setSustain3] = useState(1);
-  const [release3, setRelease3] = useState(0.01);
-  const [amountEg3, setAmountEg3] = useState(1);
   // (LFO)
   const [lfoOsc1, setLfoOsc1] = useState(null);
   const [lfoOsc2, setLfoOsc2] = useState(null);
   const [lfoOsc3, setLfoOsc3] = useState(null);
-  const [waveTypeLfo1, setWaveTypeLfo1] = useState('sine');
-  const [frequencyLfo1, setFrequencyLfo1] = useState(0.01);
-  const [delayLfo1, setDelayLfo1] = useState(0);
-  const [minLfo1, setMinLfo1] = useState(0);
-  const [maxLfo1, setMaxLfo1] = useState(0);
-  const [amountLfoOsc1, setAmountLfoOsc1] = useState(0);
-  const [amountLfoOsc2, setAmountLfoOsc2] = useState(0);
-  const [amountLfoOsc3, setAmountLfoOsc3] = useState(0);
   const [lfo2, setLfo2] = useState(null);
-  const [waveTypeLfo2, setWaveTypeLfo2] = useState('sine');
-  const [frequencyLfo2, setFrequencyLfo2] = useState(0.01);
-  const [delayLfo2, setDelayLfo2] = useState(0);
-  const [minLfo2, setMinLfo2] = useState(0);
-  const [maxLfo2, setMaxLfo2] = useState(0);
-  const [amountLfo2, setAmountLfo2] = useState(1);
   const [lfo3, setLfo3] = useState(null);
-  const [waveTypeLfo3, setWaveTypeLfo3] = useState('sine');
-  const [frequencyLfo3, setFrequencyLfo3] = useState(0.01);
-  const [delayLfo3, setDelayLfo3] = useState(0);
-  const [minLfo3, setMinLfo3] = useState(0);
-  const [maxLfo3, setMaxLfo3] = useState(0);
-  const [amountLfo3, setAmountLfo3] = useState(0);
   // (EFFECTOR)
   const [distortion, setDistortion] = useState(null);
-  const [distortionValue, setDistortionValue] = useState(0);
-  const [distortionWet, setDistortionWet] = useState(0);
   const [chorus, setChorus] = useState(null);
-  const [chorusFrequency, setChorusFrequency] = useState(0);
-  const [chorusDelayTime, setChorusDelayTime] = useState(0);
-  const [chorusDepth, setChorusDepth] = useState(0);
-  const [chorusWet, setChorusWet] = useState(0);
   const [delay, setDelay] = useState(null);
-  const [delayTime, setDelayTime] = useState(0);
-  const [delayFeedback, setDelayFeedback] = useState(0);
-  const [delayWet, setDelayWet] = useState(0);
   const [reverb, setReverb] = useState(null);
-  const [reverbDecay, setReverbDecay] = useState(0.01);
-  const [reverbWet, setReverbWet] = useState(0);
+  const [settings, setSettings] = useState<SynthSettings>(initSettings);
+  const {
+    waveType1,
+    waveType2,
+    waveType3,
+    waveTypeNoise,
+    pulseWidth1,
+    pulseWidth2,
+    pulseWidth3,
+    octave1,
+    octave2,
+    octave3,
+    coarse1,
+    coarse2,
+    coarse3,
+    fine1,
+    fine2,
+    fine3,
+    mixer1,
+    mixer2,
+    mixer3,
+    mixerNoise,
+    filterType,
+    cutOff,
+    resonance,
+    rollOff,
+    attack1,
+    decay1,
+    sustain1,
+    release1,
+    amountEgOsc1,
+    amountEgOsc2,
+    amountEgOsc3,
+    attack2,
+    decay2,
+    sustain2,
+    release2,
+    amountEg2,
+    attack3,
+    decay3,
+    sustain3,
+    release3,
+    amountEg3,
+    waveTypeLfo1,
+    frequencyLfo1,
+    delayLfo1,
+    minLfo1,
+    maxLfo1,
+    amountLfoOsc1,
+    amountLfoOsc2,
+    amountLfoOsc3,
+    waveTypeLfo2,
+    frequencyLfo2,
+    delayLfo2,
+    minLfo2,
+    maxLfo2,
+    amountLfo2,
+    waveTypeLfo3,
+    frequencyLfo3,
+    delayLfo3,
+    minLfo3,
+    maxLfo3,
+    amountLfo3,
+    distortionValue,
+    distortionWet,
+    chorusFrequency,
+    chorusDelayTime,
+    chorusDepth,
+    chorusWet,
+    delayTime,
+    delayFeedback,
+    delayWet,
+    reverbDecay,
+    reverbWet,
+  } = settings;
+
+  const updateSetting = <K extends keyof SynthSettings>(
+    key: K,
+    value: SynthSettings[K],
+  ) => {
+    setSettings((prev) => ({ ...prev, [key]: value }));
+  };
 
 
   const vcoData = {
@@ -805,21 +816,21 @@ function Inner() {
 
     switch (oscType) {
       case '1':
-        setWaveType1(keyValue);
+        updateSetting('waveType1', keyValue as SynthSettings['waveType1']);
         break;
       case '2':
-        setWaveType2(keyValue);
+        updateSetting('waveType2', keyValue as SynthSettings['waveType2']);
         break;
       case '3':
-        setWaveType3(keyValue);
+        updateSetting('waveType3', keyValue as SynthSettings['waveType3']);
         break;
       case 'noise':
-        setWaveTypeNoise(keyValue);
+        updateSetting('waveTypeNoise', keyValue as SynthSettings['waveTypeNoise']);
         break;
       case 'lfo':
-        if (isVco) setWaveTypeLfo1(keyValue);
-        else if (isVcf) setWaveTypeLfo2(keyValue);
-        else if (isVca) setWaveTypeLfo3(keyValue);
+        if (isVco) updateSetting('waveTypeLfo1', keyValue as SynthSettings['waveTypeLfo1']);
+        else if (isVcf) updateSetting('waveTypeLfo2', keyValue as SynthSettings['waveTypeLfo2']);
+        else if (isVca) updateSetting('waveTypeLfo3', keyValue as SynthSettings['waveTypeLfo3']);
         break;
       }
   };
@@ -831,13 +842,13 @@ function Inner() {
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
       case '1':
-        setPulseWidth1(keyValue);
+        updateSetting('pulseWidth1', keyValue);
         break;
       case '2':
-        setPulseWidth2(keyValue);
+        updateSetting('pulseWidth2', keyValue);
         break;
       case '3':
-        setPulseWidth3(keyValue);
+        updateSetting('pulseWidth3', keyValue);
         break;
       }
   };
@@ -849,13 +860,13 @@ function Inner() {
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
       case '1':
-        setOctave1(keyValue);
+        updateSetting('octave1', keyValue);
         break;
       case '2':
-        setOctave2(keyValue);
+        updateSetting('octave2', keyValue);
         break;
       case '3':
-        setOctave3(keyValue);
+        updateSetting('octave3', keyValue);
         break;
     }
   };
@@ -867,13 +878,13 @@ function Inner() {
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
       case '1':
-        setCoarse1(keyValue);
+        updateSetting('coarse1', keyValue);
         break;
       case '2':
-        setCoarse2(keyValue);
+        updateSetting('coarse2', keyValue);
         break;
       case '3':
-        setCoarse3(keyValue);
+        updateSetting('coarse3', keyValue);
         break;
     }
   };
@@ -885,13 +896,13 @@ function Inner() {
     const oscType: string = e.target.dataset.osc;
     switch (oscType) {
       case '1':
-        setFine1(keyValue);
+        updateSetting('fine1', keyValue);
         break;
       case '2':
-        setFine2(keyValue);
+        updateSetting('fine2', keyValue);
         break;
       case '3':
-        setFine3(keyValue);
+        updateSetting('fine3', keyValue);
         break;
     }
   };
@@ -904,16 +915,16 @@ function Inner() {
 
     switch (oscType) {
       case '1':
-        setMixer1(keyValue);
+        updateSetting('mixer1', keyValue);
         break;
       case '2':
-        setMixer2(keyValue);
+        updateSetting('mixer2', keyValue);
         break;
       case '3':
-        setMixer3(keyValue);
+        updateSetting('mixer3', keyValue);
         break;
       case 'noise':
-        setMixerNoise(keyValue);
+        updateSetting('mixerNoise', keyValue);
         break;
     }
   };
@@ -926,16 +937,16 @@ function Inner() {
 
     switch (keyName) {
       case 'filterType':
-        setFilterType(keyValue);
+        updateSetting('filterType', keyValue as SynthSettings['filterType']);
         break;
       case 'cutOff':
-        setCutOff(Number(keyValue));
+        updateSetting('cutOff', Number(keyValue));
         break;
       case 'resonance':
-        setResonance(Number(keyValue));
+        updateSetting('resonance', Number(keyValue));
         break;
       case 'rollOff':
-        setRollOff(Number(keyValue));
+        updateSetting('rollOff', Number(keyValue) as SynthSettings['rollOff']);
         break;
     }
   };
@@ -955,31 +966,31 @@ function Inner() {
 
     switch (keyName) {
       case 'attack':
-        if (isVco) setAttack1(keyValue);
-        else if (isVcf) setAttack2(keyValue);
-        else if (isVca) setAttack3(keyValue);
+        if (isVco) updateSetting('attack1', keyValue);
+        else if (isVcf) updateSetting('attack2', keyValue);
+        else if (isVca) updateSetting('attack3', keyValue);
         break;
       case 'decay':
-        if (isVco) setDecay1(keyValue);
-        else if (isVcf) setDecay2(keyValue);
-        else if (isVca) setDecay3(keyValue);
+        if (isVco) updateSetting('decay1', keyValue);
+        else if (isVcf) updateSetting('decay2', keyValue);
+        else if (isVca) updateSetting('decay3', keyValue);
         break;
       case 'sustain':
-        if (isVco) setSustain1(keyValue);
-        else if (isVcf) setSustain2(keyValue);
-        else if (isVca) setSustain3(keyValue);
+        if (isVco) updateSetting('sustain1', keyValue);
+        else if (isVcf) updateSetting('sustain2', keyValue);
+        else if (isVca) updateSetting('sustain3', keyValue);
         break;
       case 'release':
-        if (isVco) setRelease1(keyValue);
-        else if (isVcf) setRelease2(keyValue);
-        else if (isVca) setRelease3(keyValue);
+        if (isVco) updateSetting('release1', keyValue);
+        else if (isVcf) updateSetting('release2', keyValue);
+        else if (isVca) updateSetting('release3', keyValue);
         break;
       case 'amountEg':
-        if (isVco1) setAmountEgOsc1(keyValue);
-        else if (isVco2) setAmountEgOsc2(keyValue);
-        else if (isVco3) setAmountEgOsc3(keyValue);
-        else if (isVcf) setAmountEg2(keyValue);
-        else if (isVca) setAmountEg3(keyValue);
+        if (isVco1) updateSetting('amountEgOsc1', keyValue);
+        else if (isVco2) updateSetting('amountEgOsc2', keyValue);
+        else if (isVco3) updateSetting('amountEgOsc3', keyValue);
+        else if (isVcf) updateSetting('amountEg2', keyValue);
+        else if (isVca) updateSetting('amountEg3', keyValue);
         break;
     }
   };
@@ -999,31 +1010,31 @@ function Inner() {
 
     switch (keyName) {
       case 'frequencyLfo':
-        if (isVco) setFrequencyLfo1(keyValue);
-        else if (isVcf) setFrequencyLfo2(keyValue);
-        else if (isVca) setFrequencyLfo3(keyValue);
+        if (isVco) updateSetting('frequencyLfo1', keyValue);
+        else if (isVcf) updateSetting('frequencyLfo2', keyValue);
+        else if (isVca) updateSetting('frequencyLfo3', keyValue);
         break;
       case 'delayLfo':
-        if (isVco) setDelayLfo1(keyValue);
-        else if (isVcf) setDelayLfo2(keyValue);
-        else if (isVca) setDelayLfo3(keyValue);
+        if (isVco) updateSetting('delayLfo1', keyValue);
+        else if (isVcf) updateSetting('delayLfo2', keyValue);
+        else if (isVca) updateSetting('delayLfo3', keyValue);
         break;
       case 'minLfo':
-        if (isVco) setMinLfo1(keyValue);
-        else if (isVcf) setMinLfo2(keyValue);
-        else if (isVca) setMinLfo3(keyValue);
+        if (isVco) updateSetting('minLfo1', keyValue);
+        else if (isVcf) updateSetting('minLfo2', keyValue);
+        else if (isVca) updateSetting('minLfo3', keyValue);
         break;
       case 'maxLfo':
-        if (isVco) setMaxLfo1(keyValue);
-        else if (isVcf) setMaxLfo2(keyValue);
-        else if (isVca) setMaxLfo3(keyValue);
+        if (isVco) updateSetting('maxLfo1', keyValue);
+        else if (isVcf) updateSetting('maxLfo2', keyValue);
+        else if (isVca) updateSetting('maxLfo3', keyValue);
         break;
       case 'amountLfo':
-        if (isVco1) setAmountLfoOsc1(keyValue);
-        else if (isVco2) setAmountLfoOsc2(keyValue);
-        else if (isVco3) setAmountLfoOsc3(keyValue);
-        else if (isVcf) setAmountLfo2(keyValue);
-        else if (isVca) setAmountLfo3(keyValue);
+        if (isVco1) updateSetting('amountLfoOsc1', keyValue);
+        else if (isVco2) updateSetting('amountLfoOsc2', keyValue);
+        else if (isVco3) updateSetting('amountLfoOsc3', keyValue);
+        else if (isVcf) updateSetting('amountLfo2', keyValue);
+        else if (isVca) updateSetting('amountLfo3', keyValue);
         break;
     }
   };
@@ -1036,37 +1047,37 @@ function Inner() {
 
     switch (keyName) {
       case 'distortionValue':
-        setDistortionValue(keyValue);
+        updateSetting('distortionValue', keyValue);
         break;
       case 'distortionWet':
-        setDistortionWet(keyValue);
+        updateSetting('distortionWet', keyValue);
         break;
       case 'chorusFrequency':
-        setChorusFrequency(keyValue);
+        updateSetting('chorusFrequency', keyValue);
         break;
       case 'chorusDelayTime':
-        setChorusDelayTime(keyValue);
+        updateSetting('chorusDelayTime', keyValue);
         break;
       case 'chorusDepth':
-        setChorusDepth(keyValue);
+        updateSetting('chorusDepth', keyValue);
         break;
       case 'chorusWet':
-        setChorusWet(keyValue);
+        updateSetting('chorusWet', keyValue);
         break;
       case 'delayTime':
-        setDelayTime(keyValue);
+        updateSetting('delayTime', keyValue);
         break;
       case 'delayFeedback':
-        setDelayFeedback(keyValue);
+        updateSetting('delayFeedback', keyValue);
         break;
       case 'delayWet':
-        setDelayWet(keyValue);
+        updateSetting('delayWet', keyValue);
         break;
       case 'reverbDecay':
-        setReverbDecay(keyValue);
+        updateSetting('reverbDecay', keyValue);
         break;
       case 'reverbWet':
-        setReverbWet(keyValue);
+        updateSetting('reverbWet', keyValue);
         break;
     }
   };
