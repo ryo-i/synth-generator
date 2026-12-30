@@ -121,14 +121,14 @@ LFO-1 と LFO-2 の接続先を `frequency` から `detune` に変え、セン�
 
 #### コミット 5-5: Init の値を見直す
 
-Init の音はほぼ変えずに、LFO とエフェクトの中身を入れておきます。LFO の値は目安なので、上の効き方を直したあと耳で決めます。
+Amt や Wet を上げるだけで変化が分かるように、LFO とエフェクトに中身の値を入れました。LFO-2 の Min / Max は 4 / 4（最大で上下 1 オクターブ）にし、ほかは目安どおりです。
 
-- [ ] **LFO Frequency を入れる。** 目安は LFO-1 が 5、LFO-2 が 2、LFO-3 が 5。
-- [ ] **LFO Min / Max に、揺れが出る値を入れる。** 目安は LFO-1 が 2 / 2、LFO-3 が 0 / 1。LFO-2 も効き方に合わせて決める。
-- [ ] **LFO-2 Amt と EG-2 Amt を 1 から 0 にする。**
-- [ ] **エフェクトの中身を入れる。** Distortion 0.4、Chorus の Frequency / Delay Time / Depth は 2 / 4 / 0.7、Delay の Delay Time / Feedback は 0.25 / 0.3、Reverb Decay は 1.5。Wet はすべて 0 のまま。
-- [ ] **見直す前と後で、Init の音がほぼ同じであることを確かめる。**
-- [ ] **presets.md の Init の説明を、見直した値に合わせる。**
+- [x] **LFO Frequency を入れる。** 目安は LFO-1 が 5、LFO-2 が 2、LFO-3 が 5。
+- [x] **LFO Min / Max に、揺れが出る値を入れる。** 目安は LFO-1 が 2 / 2、LFO-3 が 0 / 1。LFO-2 も効き方に合わせて決める。
+- [x] **LFO-2 Amt と EG-2 Amt を 1 から 0 にする。**
+- [x] **エフェクトの中身を入れる。** Distortion 0.4、Chorus の Frequency / Delay Time / Depth は 2 / 4 / 0.7、Delay の Delay Time / Feedback は 0.25 / 0.3、Reverb Decay は 1.5。Wet はすべて 0 のまま。
+- [x] **見直す前と後で、Init の音がほぼ同じであることを確かめる。**
+- [x] **presets.md の Init の説明を、見直した値に合わせる。**
 
 #### コミット 5-6: 数値入力を足し、バーの刻みを見直す
 

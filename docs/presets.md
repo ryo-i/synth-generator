@@ -21,6 +21,19 @@
 
 いまの初期値です。VCO-1 が sawtooth、Cutoff が 10000Hz、EG-3 の Sustain が 1 です。倍音が開いたまま鳴り続ける、素のシンセ音です。
 
+LFO とエフェクトは、Amt や Wet を上げるだけで効くように中身を入れてあります。Amt と Wet はすべて `0` です。
+
+| 項目 | 値 |
+| --- | --- |
+| EG-2 Amt | 0 |
+| LFO-1 Frequency / Min / Max | 5 / 2 / 2 |
+| LFO-2 Frequency / Min / Max | 2 / 4 / 4 |
+| LFO-3 Frequency / Min / Max | 5 / 0 / 1 |
+| Distortion | 0.4 |
+| Chorus Frequency / Delay Time / Depth | 2 / 4 / 0.7 |
+| Delay Delay Time / Feedback | 0.25 / 0.3 |
+| Reverb Decay | 1.5 |
+
 ### 変えるとこうなる
 
 - Cutoff を `2000` 前後まで下げると、角が取れてリードの手前になる。
