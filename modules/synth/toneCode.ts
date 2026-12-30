@@ -170,7 +170,7 @@ function sectionLines(section: ToneCodeSection, s: SynthSettings): string[] {
         `distortion.wet.value = ${s.distortionWet}; // Wet`,
         '',
         '// Chorus',
-        'const chorus = new Tone.Chorus();',
+        'const chorus = new Tone.Chorus().start(); // start() で揺れが動く',
         `chorus.frequency.value = ${s.chorusFrequency}; // Frequency`,
         `chorus.delayTime = ${s.chorusDelayTime}; // Delay Time`,
         `chorus.depth = ${s.chorusDepth}; // Depth`,

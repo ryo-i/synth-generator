@@ -536,9 +536,9 @@ function Inner() {
     setLfo3(new Tone.LFO());
 
     setDistortion(new Tone.Distortion())
-    setChorus(new Tone.Chorus());
+    setChorus(new Tone.Chorus().start());
     setDelay(new Tone.FeedbackDelay());
-    setReverb(new Tone.Reverb());
+    setReverb(new Tone.Reverb(reverbDecay));
   },[]);
 
 
@@ -788,7 +788,10 @@ function Inner() {
     delay.wet.value = delayWet;
     delay.connect(reverb);
 
-    reverb.decay = reverbDecay;
+    // 代入のたびに残響を作り直すので、値が変わったときだけ代入する
+    if (reverb.decay !== reverbDecay) {
+      reverb.decay = reverbDecay;
+    }
     reverb.wet.value = reverbWet;
     reverb.toDestination();
   };
